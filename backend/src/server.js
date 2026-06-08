@@ -143,6 +143,8 @@ app.use(aiRemediateRoute);
 app.use(reportRoute);
 app.use(summarizeRoute);
 app.use('/api/repeater', repeaterRoute);
+app.use('/api/proxy', (await import('./routes/proxy.js')).default);
+app.use('/api/intruder', (await import('./routes/intruder.js')).default);
 app.use('/api/templates', templateRoutes);
 app.use('/api/iast', (await import('./routes/iast.js')).default);
 

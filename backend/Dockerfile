@@ -47,8 +47,8 @@ RUN chmod +x ./scan-engine/scan-engine
 # Create scan-results directory
 RUN mkdir -p scan-results
 
-# Expose port
-EXPOSE 5000
+# Expose ports
+EXPOSE 5000 8081
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=40s \

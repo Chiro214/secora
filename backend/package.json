@@ -24,6 +24,7 @@
     "express-validator": "^7.3.2",
     "formidable": "^2.1.2",
     "helmet": "^7.2.0",
+    "http-mitm-proxy": "^1.1.0",
     "ioredis": "^5.8.2",
     "js-yaml": "^4.2.0",
     "jsonwebtoken": "^9.0.3",
