@@ -14,7 +14,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U secora"]
+      test: [ "CMD-SHELL", "pg_isready -U secora" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -31,7 +31,7 @@ services:
     volumes:
       - redis_data:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: [ "CMD", "redis-cli", "ping" ]
       interval: 10s
       timeout: 3s
       retries: 5
@@ -67,23 +67,14 @@ services:
       - secora-network
     restart: unless-stopped
 
-  # Go Scan Engine
-  scan-engine:
-    build:
-      context: ./backend/scan-engine
-      dockerfile: Dockerfile
-    container_name: secora-scan-engine
-    ports:
-      - "8080:8080"
-    networks:
-      - secora-network
-    restart: unless-stopped
 
   # Frontend
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000}
     container_name: secora-frontend
     environment:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000}

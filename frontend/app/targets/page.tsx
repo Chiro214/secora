@@ -26,9 +26,13 @@ export default function TargetsPage() {
     const [error, setError] = useState('');
 
     useEffect(() => {
-        if (!checkAuth()) return;
+        const token = localStorage.getItem('token');
+        if (!token) {
+            router.push('/login');
+            return;
+        }
         fetchTargets();
-    }, []);
+    }, [router]);
 
     const fetchTargets = async () => {
         try {

@@ -54,6 +54,7 @@ async function httpCrawlerEngine(startUrl, maxDepth, maxUrls) {
         const { url, depth } = queue.shift();
 
         if (visited.has(url) || depth > maxDepth) continue;
+        if (url.match(/\.(pdf|docx|doc|xls|xlsx|ppt|pptx|zip|rar|jpg|jpeg|png|gif|svg|css|woff|woff2|ttf|eot|mp4|webm|avi|mp3|wav|flac)$/i)) continue;
         visited.add(url);
 
         try {
@@ -173,6 +174,7 @@ class PuppeteerCrawler {
 
                 if (this.visited.has(url) || depth > this.maxDepth) continue;
                 if (!this.isSameOrigin(url)) continue;
+                if (url.match(/\.(pdf|docx|doc|xls|xlsx|ppt|pptx|zip|rar|jpg|jpeg|png|gif|svg|css|woff|woff2|ttf|eot|mp4|webm|avi|mp3|wav|flac)$/i)) continue;
 
                 this.visited.add(url);
 

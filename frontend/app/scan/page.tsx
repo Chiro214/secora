@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useRouter } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { Input } from '@/components/ui/Input';
 import { NeonButton } from '@/components/ui/NeonButton';
@@ -12,12 +13,25 @@ import { AlertCircle } from 'lucide-react';
 export default function ScanPage() {
     const [url, setUrl] = useState('');
     const { startScan, isScanning, error } = useScan();
+    const router = useRouter();
+    const [isAuthChecking, setIsAuthChecking] = useState(true);
+
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            router.push('/login');
+            return;
+        }
+        setIsAuthChecking(false);
+    }, [router]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!url) return;
         await startScan(url);
     };
+
+    if (isAuthChecking) return null;
 
     return (
         <div className="min-h-screen bg-background text-foreground">

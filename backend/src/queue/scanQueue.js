@@ -61,20 +61,136 @@ setTimeout(async () => {
 
 // Enqueue scan
 export async function enqueueScan(scan) {
-    const job = await scanQueue.add('scan', {
-        scanId: scan.id,
-        targetId: scan.targetId,
-        userId: scan.userId,
-        profile: scan.profile,
-        config: scan.config,
-        target: scan.target
-    }, {
-        jobId: scan.id,
-        priority: scan.profile === 'QUICK_RECON' ? 1 : 5
-    });
+    if (redis && isRedisConnected()) {
+        const job = await scanQueue.add('scan', {
+            scanId: scan.id,
+            targetId: scan.targetId,
+            userId: scan.userId,
+            profile: scan.profile,
+            config: scan.config,
+            target: scan.target
+        }, {
+            jobId: scan.id,
+            priority: scan.profile === 'QUICK_RECON' ? 1 : 5
+        });
 
-    console.log(`✅ Scan ${scan.id} enqueued as job ${job.id}`);
-    return job;
+        console.log(`✅ Scan ${scan.id} enqueued as job ${job.id}`);
+        return job;
+    } else {
+        console.log(`⚠️ Redis not connected. Running scan ${scan.id} in-memory...`);
+        // Run in background without await
+        processScanJob({
+            scanId: scan.id,
+            targetId: scan.targetId,
+            userId: scan.userId,
+            profile: scan.profile,
+            config: scan.config,
+            target: scan.target,
+            timestamp: Date.now()
+        }, async (progress) => {
+            console.log(`📊 In-memory scan progress: ${progress}%`);
+        }).catch(err => console.error('In-memory scan error:', err));
+        
+        return { id: scan.id, isMock: true };
+    }
+}
+
+// Shared scan processor logic
+async function processScanJob(jobData, updateProgress) {
+    const { scanId, target, profile, config, timestamp } = jobData;
+
+    console.log(`🔍 Starting scan ${scanId} for ${target.value}`);
+
+    try {
+        // Update scan status to RUNNING
+        await prisma.scan.update({
+            where: { id: scanId },
+            data: {
+                status: 'RUNNING',
+                startedAt: new Date(),
+                progress: 0
+            }
+        });
+
+        // Emit scan started event
+        emitScanStarted(scanId, {
+            target: target.value,
+            profile
+        });
+
+        // Execute scan pipeline with progress callback
+        const results = await executeScanPipeline({
+            scanId,
+            target,
+            profile,
+            config,
+            onProgress: async (progress, message) => {
+                await prisma.scan.update({
+                    where: { id: scanId },
+                    data: {
+                        progress,
+                        currentPhase: message
+                    }
+                });
+                emitScanProgress(scanId, message, progress, message);
+                await updateProgress(progress);
+            }
+        });
+
+        // Update scan status to COMPLETED
+        const completedAt = new Date();
+        const scan = await prisma.scan.update({
+            where: { id: scanId },
+            data: {
+                status: 'COMPLETED',
+                completedAt,
+                progress: 100,
+                duration: Math.floor((completedAt - new Date(timestamp || Date.now())) / 1000),
+                stats: results.stats
+            },
+            include: {
+                findings: {
+                    select: {
+                        severity: true
+                    }
+                }
+            }
+        });
+
+        // Emit scan complete event
+        emitScanComplete(scanId, {
+            duration: scan.duration,
+            stats: results.stats,
+            findingsCount: scan.findings.length
+        });
+
+        // Fire Webhooks
+        if (config && config.webhooks && config.webhooks.length > 0) {
+            const fullScanForWebhooks = { ...scan, findings: results.findings };
+            await triggerWebhooks(fullScanForWebhooks, target, config.webhooks);
+        }
+
+        console.log(`✅ Scan ${scanId} completed successfully`);
+        return results;
+
+    } catch (error) {
+        console.error(`❌ Scan ${scanId} failed:`, error);
+
+        // Update scan status to FAILED
+        await prisma.scan.update({
+            where: { id: scanId },
+            data: {
+                status: 'FAILED',
+                error: error.message,
+                completedAt: new Date()
+            }
+        });
+
+        // Emit scan failed event
+        emitScanFailed(scanId, error);
+
+        throw error;
+    }
 }
 
 // Scan worker - use mock if Redis not available
@@ -85,103 +201,10 @@ function initializeWorker() {
     if (redis && isRedisConnected()) {
         try {
             const realWorker = new Worker('scans', async (job) => {
-                const { scanId, target, profile, config } = job.data;
-
-                console.log(`🔍 Starting scan ${scanId} for ${target.value}`);
-
-                try {
-                    // Update scan status to RUNNING
-                    await prisma.scan.update({
-                        where: { id: scanId },
-                        data: {
-                            status: 'RUNNING',
-                            startedAt: new Date(),
-                            progress: 0
-                        }
-                    });
-
-                    // Emit scan started event
-                    emitScanStarted(scanId, {
-                        target: target.value,
-                        profile
-                    });
-
-                    // Execute scan pipeline with progress callback
-                    const results = await executeScanPipeline({
-                        scanId,
-                        target,
-                        profile,
-                        config,
-                        onProgress: async (progress, message) => {
-                            await prisma.scan.update({
-                                where: { id: scanId },
-                                data: {
-                                    progress,
-                                    currentPhase: message
-                                }
-                            });
-                            emitScanProgress(scanId, message, progress, message);
-                            await job.updateProgress(progress);
-                        }
-                    });
-
-                    // Update scan status to COMPLETED
-                    const completedAt = new Date();
-                    const scan = await prisma.scan.update({
-                        where: { id: scanId },
-                        data: {
-                            status: 'COMPLETED',
-                            completedAt,
-                            progress: 100,
-                            duration: Math.floor((completedAt - new Date(job.timestamp)) / 1000),
-                            stats: results.stats
-                        },
-                        include: {
-                            findings: {
-                                select: {
-                                    severity: true
-                                }
-                            }
-                        }
-                    });
-
-                    // Emit scan complete event
-                    emitScanComplete(scanId, {
-                        duration: scan.duration,
-                        stats: results.stats,
-                        findingsCount: scan.findings.length
-                    });
-
-                    // Fire Webhooks (if any configured)
-                    // Currently we look up webhooks from config or DB. 
-                    // Assuming config.webhooks is an array of webhook objects passed to the scan.
-                    if (config.webhooks && config.webhooks.length > 0) {
-                        // Pass the full scan object (augmented with results.findings)
-                        const fullScanForWebhooks = { ...scan, findings: results.findings };
-                        await triggerWebhooks(fullScanForWebhooks, target, config.webhooks);
-                    }
-
-                    console.log(`✅ Scan ${scanId} completed successfully`);
-                    return results;
-
-                } catch (error) {
-                    console.error(`❌ Scan ${scanId} failed:`, error);
-
-                    // Update scan status to FAILED
-                    await prisma.scan.update({
-                        where: { id: scanId },
-                        data: {
-                            status: 'FAILED',
-                            error: error.message,
-                            completedAt: new Date()
-                        }
-                    });
-
-                    // Emit scan failed event
-                    emitScanFailed(scanId, error);
-
-                    throw error;
-                }
+                job.data.timestamp = job.timestamp;
+                return processScanJob(job.data, async (progress) => {
+                    await job.updateProgress(progress);
+                });
             }, {
                 connection: redis,
                 concurrency: parseInt(process.env.SCAN_CONCURRENCY) || 3,

@@ -40,9 +40,10 @@ export async function generatePDF(htmlContent, options = {}) {
             '--disable-setuid-sandbox',
             '--disable-dev-shm-usage',
             '--disable-gpu',
-            '--single-process',
-            '--no-zygote'
-        ]
+            '--disable-web-security',
+            '--disable-features=IsolateOrigins,site-per-process'
+        ],
+        timeout: 60000
     });
 
     try {
@@ -50,7 +51,7 @@ export async function generatePDF(htmlContent, options = {}) {
         
         // Set content
         await page.setContent(htmlContent, {
-            waitUntil: 'load',
+            waitUntil: 'networkidle0',
             timeout: 60000
         });
 
@@ -78,6 +79,9 @@ export async function generatePDF(htmlContent, options = {}) {
         });
 
         return pdfBuffer;
+    } catch (e) {
+        console.error("Puppeteer PDF Error:", e);
+        throw e;
     } finally {
         await browser.close();
     }

@@ -1,5 +1,6 @@
 import express from "express";
 import { generateScanReportPDF } from "../utils/pdfGenerator.js";
+import { generateScanReportDOCX } from "../utils/docxGenerator.js";
 import prisma from "../config/prisma.js";
 
 const router = express.Router();
@@ -12,7 +13,11 @@ router.get("/api/report/:scanId/pdf", async (req, res) => {
       where: { id: scanId },
       include: {
         target: true,
-        findings: true
+        findings: {
+          include: {
+            evidence: true
+          }
+        }
       }
     });
 
@@ -27,7 +32,7 @@ router.get("/api/report/:scanId/pdf", async (req, res) => {
       description: v.description || "No description provided.",
       remediation: v.remediation || "No remediation provided.",
       impact: v.impact || null,
-      evidence: null,
+      evidence: v.evidence || [],
       cvssVector: v.cvss || null,
       ...v
     }));
@@ -57,6 +62,44 @@ router.get("/api/report/:scanId/pdf", async (req, res) => {
     console.error("❌ PDF Report Error:", error);
     res.status(500).json({ error: error.message });
   }
+});
+
+router.get("/api/report/:scanId/docx", async (req, res) => {
+    try {
+        const { scanId } = req.params;
+        const { prisma } = req.app.locals;
+
+        const scan = await prisma.scan.findUnique({
+            where: { id: scanId },
+            include: {
+                target: true,
+                findings: {
+                    include: {
+                        evidence: true,
+                        asset: true,
+                        endpoint: true
+                    }
+                }
+            }
+        });
+
+        if (!scan) return res.status(404).json({ error: "Scan not found" });
+
+        const reportObj = {
+            target: scan.target.value,
+            findings: scan.findings
+        };
+
+        const docxBuffer = await generateScanReportDOCX(reportObj);
+
+        const filename = `Secora-Pro-Report-${scanId}.docx`;
+        res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+        res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+        res.send(docxBuffer);
+    } catch (error) {
+        console.error("❌ DOCX Report Error:", error);
+        res.status(500).json({ error: "Failed to generate DOCX report" });
+    }
 });
 
 export default router;

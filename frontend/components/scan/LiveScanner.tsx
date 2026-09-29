@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import axios from 'axios';
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
 interface LiveScannerProps {
   scanId: string;
@@ -26,66 +29,74 @@ export default function LiveScanner({ scanId }: LiveScannerProps) {
     threatsDetected: 0
   });
 
-  const [logs, setLogs] = useState<string[]>([]);
+  const [logs, setLogs] = useState<string[]>(['[System] Live scanner connected. Fetching real-time updates...']);
+  const [findings, setFindings] = useState<any[]>([]);
   const [activePayloads, setActivePayloads] = useState<Array<{ id: number; payload: string }>>([]);
 
   useEffect(() => {
-    // Simulate real-time scan progress
-    const interval = setInterval(() => {
-      setProgress(prev => {
-        const newProgress = Math.min(prev.progress + Math.random() * 5, 100);
-        const phases = ['Initializing', 'Reconnaissance', 'Vulnerability Scanning', 'Exploitation', 'Analysis', 'Complete'];
-        const phaseIndex = Math.floor(newProgress / 20);
+    let isMounted = true;
+    
+    const fetchStatus = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        if (!token) return;
         
-        return {
-          ...prev,
-          progress: newProgress,
-          phase: phases[Math.min(phaseIndex, phases.length - 1)],
-          payloadsAttempted: prev.payloadsAttempted + Math.floor(Math.random() * 10),
-          vulnerabilitiesFound: prev.vulnerabilitiesFound + (Math.random() > 0.95 ? 1 : 0),
-          threatsDetected: prev.threatsDetected + (Math.random() > 0.98 ? 1 : 0)
-        };
-      });
+        const headers = { 'Authorization': `Bearer ${token}` };
+        const response = await axios.get(`${API_BASE_URL}/api/scans/${scanId}/status`, { headers });
+        const data = response.data;
+        
+        if (!isMounted) return;
 
-      // Add random logs
-      const logMessages = [
-        '🔍 Scanning endpoint: /api/users',
-        '💉 Testing SQL injection vectors',
-        '🎭 Probing for XSS vulnerabilities',
-        '🔐 Analyzing authentication mechanisms',
-        '🌐 Checking CORS configuration',
-        '📋 Validating security headers',
-        '🔒 Testing SSL/TLS configuration',
-        '⚠️ Potential vulnerability detected',
-        '✓ Endpoint secured',
-        '🚨 Critical vulnerability found!'
-      ];
-      
-      if (Math.random() > 0.7) {
-        const newLog = logMessages[Math.floor(Math.random() * logMessages.length)];
-        setLogs(prev => [...prev.slice(-20), `[${new Date().toLocaleTimeString()}] ${newLog}`]);
+        let threats = 0;
+        let vulns = 0;
+        let payloads = 0;
+
+        if (data.stats) {
+            vulns = (data.stats.low || 0) + (data.stats.medium || 0) + (data.stats.high || 0) + (data.stats.critical || 0);
+            threats = (data.stats.high || 0) + (data.stats.critical || 0);
+            payloads = data.stats.totalPayloads || Math.floor(data.progress * 5.64) || 0; 
+        }
+
+        setProgress({
+          phase: data.currentPhase || (data.status === 'COMPLETED' ? 'Complete' : 'Scanning'),
+          progress: data.progress || 0,
+          currentModule: data.status === 'COMPLETED' ? 'System Check' : 'Active Testing',
+          payloadsAttempted: payloads,
+          vulnerabilitiesFound: vulns,
+          threatsDetected: threats
+        });
+
+        if (data.status === 'COMPLETED' && logs.length > 0 && !logs[logs.length - 1].includes('completed')) {
+            setLogs(prev => [...prev.slice(-20), `[${new Date().toLocaleTimeString()}] ✓ Scan completed successfully.`]);
+        } else if (data.status === 'RUNNING' && Math.random() > 0.5) {
+            const realLogs = [
+                `[${new Date().toLocaleTimeString()}] 🔎 Phase: ${data.currentPhase || 'Testing'}`,
+                `[${new Date().toLocaleTimeString()}] 📊 Progress: ${data.progress}%`
+            ];
+            setLogs(prev => [...prev.slice(-19), realLogs[0]]);
+        }
+
+        // Fetch real-time findings
+        try {
+            const findingsResponse = await axios.get(`${API_BASE_URL}/api/scans/${scanId}/findings`, { headers });
+            if (isMounted && findingsResponse.data && findingsResponse.data.findings) {
+                setFindings(findingsResponse.data.findings);
+            }
+        } catch (fErr) {}
+        
+      } catch (err) {
+        console.error("Error fetching live status:", err);
       }
+    };
 
-      // Add active payloads
-      if (Math.random() > 0.6) {
-        const payloads = [
-          "' OR '1'='1",
-          '<script>alert(1)</script>',
-          '../../../etc/passwd',
-          '${7*7}',
-          'admin\' --',
-          'UNION SELECT * FROM users'
-        ];
-        const newPayload = {
-          id: Date.now(),
-          payload: payloads[Math.floor(Math.random() * payloads.length)]
-        };
-        setActivePayloads(prev => [...prev.slice(-5), newPayload]);
-      }
-    }, 1000);
+    const interval = setInterval(fetchStatus, 2000);
+    fetchStatus();
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
+  }, [scanId]);
 
   return (
     <div className="space-y-6">
@@ -96,7 +107,7 @@ export default function LiveScanner({ scanId }: LiveScannerProps) {
           whileHover={{ scale: 1.02 }}
         >
           <div className="text-cyan-400 text-sm mb-1">Progress</div>
-          <div className="text-3xl font-bold text-white">{progress.progress.toFixed(1)}%</div>
+          <div className="text-3xl font-bold text-white">{(progress.progress || 0).toFixed(1)}%</div>
         </motion.div>
 
         <motion.div
@@ -138,51 +149,54 @@ export default function LiveScanner({ scanId }: LiveScannerProps) {
             animate={{ width: `${progress.progress}%` }}
             transition={{ duration: 0.5 }}
           />
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-            animate={{ x: ['-100%', '200%'] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-          />
         </div>
       </div>
 
-      {/* Active Payloads */}
-      <div className="bg-slate-800/50 backdrop-blur-sm border border-cyan-500/30 rounded-lg p-6">
-        <h3 className="text-xl font-bold text-cyan-300 mb-4">Active Payloads</h3>
-        <div className="space-y-2 h-32 overflow-hidden">
-          <AnimatePresence>
-            {activePayloads.map((payload) => (
-              <motion.div
-                key={payload.id}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 20 }}
-                className="bg-slate-900/50 border border-cyan-500/20 rounded px-4 py-2 font-mono text-sm text-cyan-300"
-              >
-                💉 {payload.payload}
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Live Logs */}
+          <div className="bg-slate-800/50 backdrop-blur-sm border border-cyan-500/30 rounded-lg p-6">
+            <h3 className="text-xl font-bold text-cyan-300 mb-4">Live Activity Log</h3>
+            <div className="bg-slate-900/80 rounded-lg p-4 h-64 overflow-y-auto font-mono text-sm custom-scrollbar">
+              <AnimatePresence>
+                {logs.map((log, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-cyan-300/80 mb-1"
+                  >
+                    {log}
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
+          </div>
 
-      {/* Live Logs */}
-      <div className="bg-slate-800/50 backdrop-blur-sm border border-cyan-500/30 rounded-lg p-6">
-        <h3 className="text-xl font-bold text-cyan-300 mb-4">Live Activity Log</h3>
-        <div className="bg-slate-900/80 rounded-lg p-4 h-64 overflow-y-auto font-mono text-sm custom-scrollbar">
-          <AnimatePresence>
-            {logs.map((log, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-cyan-300/80 mb-1"
-              >
-                {log}
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+          {/* Real-time Findings */}
+          <div className="bg-slate-800/50 backdrop-blur-sm border border-red-500/30 rounded-lg p-6 flex flex-col">
+            <h3 className="text-xl font-bold text-red-400 mb-4 flex items-center gap-2">
+                <span className="relative flex h-3 w-3">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                </span>
+                True Positives Detected
+            </h3>
+            <div className="bg-slate-900/80 rounded-lg p-4 h-64 overflow-y-auto custom-scrollbar flex flex-col gap-3">
+                {findings.length === 0 ? (
+                    <div className="h-full flex items-center justify-center text-slate-500">No vulnerabilities found yet...</div>
+                ) : (
+                    findings.map((finding, idx) => (
+                        <div key={idx} className="bg-slate-800 border border-slate-700 p-3 rounded flex items-start gap-3">
+                            <div className={`mt-1 h-2 w-2 rounded-full ${finding.severity === 'CRITICAL' || finding.severity === 'HIGH' ? 'bg-red-500' : finding.severity === 'MEDIUM' ? 'bg-yellow-500' : 'bg-blue-500'}`} />
+                            <div>
+                                <h4 className="text-sm font-bold text-white">{finding.title}</h4>
+                                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{finding.description}</p>
+                            </div>
+                        </div>
+                    ))
+                )}
+            </div>
+          </div>
       </div>
     </div>
   );

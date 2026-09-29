@@ -10,6 +10,7 @@ const router = express.Router();
 router.post("/api/auth/signup", rateLimiter, authController.signup);
 router.post("/api/auth/login", rateLimiter, authController.login);
 router.post("/api/auth/guest", rateLimiter, authController.guestLogin);
+router.post("/api/auth/forgot-password", rateLimiter, authController.forgotPassword);
 
 // Protected Routes
 router.get("/api/auth/me", authenticateToken, authController.me);

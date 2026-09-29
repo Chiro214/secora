@@ -156,7 +156,9 @@ async function testDOMXSS(endpoint) {
 
                 page.on('dialog', async (dialog) => {
                     alertTriggered = true;
-                    await dialog.dismiss();
+                    if (!dialog.handled) {
+                        await dialog.dismiss().catch(() => {});
+                    }
                 });
 
                 await page.goto(testUrl, { waitUntil: 'networkidle2', timeout: 10000 });

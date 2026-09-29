@@ -99,7 +99,7 @@ router.get("/api/scans/:id/status", authenticateToken, async (req, res) => {
         // Failsafe: if scan is RUNNING but hasn't been updated in 15 minutes, mark as FAILED
         if (scan.status === 'RUNNING' && scan.startedAt) {
             const timeSinceStart = new Date().getTime() - new Date(scan.startedAt).getTime();
-            if (timeSinceStart > 15 * 60 * 1000) {
+            if (timeSinceStart > 24 * 60 * 60 * 1000) {
                 console.log(`⚠️ Marking stalled ghost scan ${scan.id} as FAILED`);
                 await prisma.scan.update({
                     where: { id: scan.id },

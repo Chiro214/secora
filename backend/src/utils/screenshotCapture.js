@@ -16,13 +16,12 @@ export async function getSharedBrowser() {
   }
   _sharedBrowser = await puppeteer.launch({
     headless: 'new',
+    executablePath: '/usr/bin/chromium-browser',
     args: [
         '--no-sandbox', 
         '--disable-setuid-sandbox', 
         '--disable-dev-shm-usage', 
-        '--disable-gpu',
-        '--single-process',
-        '--no-zygote'
+        '--disable-gpu'
     ],
   });
   return _sharedBrowser;

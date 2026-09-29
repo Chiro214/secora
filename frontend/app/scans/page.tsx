@@ -32,7 +32,17 @@ export default function ScansPage() {
     const [filter, setFilter] = useState('all');
 
     useEffect(() => {
-        if (!checkAuth()) return;
+        const token = localStorage.getItem('token');
+        if (!token) {
+            router.push('/login');
+            return;
+        }
+    }, [router]);
+
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        
         fetchScans();
         
         // Poll for updates every 5 seconds

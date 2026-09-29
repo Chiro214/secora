@@ -15,23 +15,25 @@ import { useRouter } from 'next/navigation';
 
 export default function DashboardPage() {
   const [time, setTime] = useState(new Date());
+  const [loading, setLoading] = useState(true);
   const { checkAuth, isAuthenticated } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!checkAuth()) {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      router.push('/login');
       return;
     }
-  }, [checkAuth, router]);
-
-  if (!isAuthenticated && typeof window !== 'undefined' && !localStorage.getItem('token')) {
-    return null; // Or a loading spinner
-  }
+    setLoading(false);
+  }, [router]);
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
+
+  if (loading) return null;
 
   return (
     <div className="min-h-screen text-white relative overflow-hidden">

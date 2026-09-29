@@ -7,6 +7,8 @@ import DomainInput from '@/components/scan/DomainInput';
 import ScanTypeSelector from '@/components/scan/ScanTypeSelector';
 import ModuleSelector from '@/components/scan/ModuleSelector';
 import ScanConfirmation from '@/components/scan/ScanConfirmation';
+import { useEffect } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 
 const steps = [
   { id: 1, name: 'Target', icon: '🎯' },
@@ -23,6 +25,16 @@ export default function NewScanPage() {
     scanType: '',
     modules: [] as string[],
   });
+
+  const { checkAuth } = useAuth();
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        router.push('/login');
+        return;
+    }
+  }, [router]);
 
   const updateScanData = (key: string, value: any) => {
     setScanData(prev => ({ ...prev, [key]: value }));

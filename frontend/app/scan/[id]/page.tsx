@@ -20,6 +20,16 @@ export default function ScanDetailsPage({ params }: { params: Promise<{ id: stri
     const { summary, loading: summaryLoading } = useSummary(id);
     const { remediation, loading: remediationLoading } = useRemediation(id);
     const [scanStatus, setScanStatus] = useState<'scanning' | 'complete'>('scanning');
+    const [isAuthChecking, setIsAuthChecking] = useState(true);
+
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = '/login';
+            return;
+        }
+        setIsAuthChecking(false);
+    }, []);
 
     useEffect(() => {
         // Check if scan is complete
@@ -46,12 +56,31 @@ export default function ScanDetailsPage({ params }: { params: Promise<{ id: stri
         }
     };
 
+    const handleDownloadDocx = async () => {
+        try {
+            const blob = await scanService.getReportDocx(id);
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `secora-report-${id}.docx`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error("Failed to download DOCX report", error);
+            alert("Failed to download DOCX report. Please try again.");
+        }
+    };
+
     const scrollToRemediation = () => {
         const element = document.getElementById('remediation-section');
         if (element) {
             element.scrollIntoView({ behavior: 'smooth' });
         }
     };
+
+    if (isAuthChecking) return null;
 
     if (summaryLoading || remediationLoading || scanStatus === 'scanning') {
         return (
@@ -80,9 +109,14 @@ export default function ScanDetailsPage({ params }: { params: Promise<{ id: stri
                         <h1 className="text-3xl font-bold text-white neon-text">Scan Results</h1>
                         <p className="text-muted-foreground">ID: {id}</p>
                     </div>
-                    <NeonButton onClick={handleDownload}>
-                        <Download className="mr-2 h-4 w-4" /> Download PDF Report
-                    </NeonButton>
+                    <div className="flex gap-3">
+                        <NeonButton onClick={handleDownload}>
+                            <Download className="mr-2 h-4 w-4" /> PDF Report
+                        </NeonButton>
+                        <NeonButton onClick={handleDownloadDocx} variant="outline">
+                            <Download className="mr-2 h-4 w-4" /> DOCX Report
+                        </NeonButton>
+                    </div>
                 </div>
 
                 <div className="grid gap-8 md:grid-cols-3">
@@ -156,8 +190,18 @@ export default function ScanDetailsPage({ params }: { params: Promise<{ id: stri
                                                                     {vuln.exploit.findings.map((finding: any, idx: number) => (
                                                                         <div key={idx} className="bg-black/40 p-2 rounded border border-red-500/10">
                                                                             <p className="text-xs text-red-400 font-semibold">{finding.type}</p>
-                                                                            <p className="text-xs text-muted-foreground">{finding.evidence}</p>
-                                                                            <code className="text-xs text-red-200/60">Payload: {finding.payload}</code>
+                                                                            {finding.type === 'SCREENSHOT' ? (
+                                                                                <img 
+                                                                                    src={finding.evidence.startsWith('data:image') ? finding.evidence : `data:image/png;base64,${finding.evidence}`} 
+                                                                                    alt="Evidence Screenshot" 
+                                                                                    className="mt-2 max-w-full rounded border border-white/10"
+                                                                                />
+                                                                            ) : (
+                                                                                <p className="text-xs text-muted-foreground">{finding.evidence}</p>
+                                                                            )}
+                                                                            {finding.payload && (
+                                                                                <code className="text-xs text-red-200/60 block mt-2">Payload: {finding.payload}</code>
+                                                                            )}
                                                                         </div>
                                                                     ))}
                                                                 </div>

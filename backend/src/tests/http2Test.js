@@ -31,6 +31,7 @@ export async function testHttp2Attacks(endpoint, options = {}) {
                 ':path': injectedPath,
                 ':authority': urlObj.host
             });
+            req.on('error', () => { /* Ignore stream errors */ });
             
             let status = 0;
             req.on('response', (headers) => {
@@ -77,6 +78,7 @@ export async function testHttp2Attacks(endpoint, options = {}) {
                     'content-length': 100, // Claiming 100 bytes
                     'x-test-stream': i
                 });
+                req.on('error', () => { /* Ignore stream errors */ });
                 streams.push(req);
             }
             

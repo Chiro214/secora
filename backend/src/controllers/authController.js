@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 import { v4 as uuidv4 } from "uuid";
 
 // Constants
-const ACCESS_TOKEN_EXP = "15m";
+const ACCESS_TOKEN_EXP = "24h";
 const REFRESH_TOKEN_EXP = "7d";
 const LOCK_TIME_MS = 15 * 60 * 1000; // 15 mins
 const MAX_FAILED_ATTEMPTS = 5;
@@ -21,9 +21,10 @@ export const signup = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        // Basic validation (use Zod in prod)
-        if (!email || !password || password.length < 8) {
-            return res.status(400).json({ message: "Invalid input" });
+        // Strict email validation regex
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+        if (!email || !emailRegex.test(email) || !password || password.length < 8) {
+            return res.status(400).json({ message: "Invalid email or password must be at least 8 characters" });
         }
 
         const existingUser = await prisma.user.findUnique({ where: { email } });
@@ -194,6 +195,32 @@ export const guestLogin = async (req, res) => {
 
     } catch (error) {
         console.error("Guest Login Error:", error);
+        res.status(500).json({ message: "Server error", details: error.message });
+    }
+};
+
+export const forgotPassword = async (req, res) => {
+    try {
+        const { email } = req.body;
+        
+        // Basic validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+        if (!email || !emailRegex.test(email)) {
+            return res.status(400).json({ message: "Invalid email format" });
+        }
+
+        // We do NOT check if the user exists or throw an error if they don't,
+        // to prevent user enumeration attacks.
+        // In a real app, you would send a reset token to the email via SendGrid/SES.
+        console.log(`[Email] Password reset link requested for ${email}`);
+
+        // Always return success to prevent username enumeration
+        res.status(200).json({
+            message: "If an account with that email exists, a password reset link has been sent."
+        });
+
+    } catch (error) {
+        console.error("Forgot Password Error:", error);
         res.status(500).json({ message: "Server error", details: error.message });
     }
 };

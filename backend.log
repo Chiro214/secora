@@ -1,0 +1,746 @@
+﻿Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "secora", schema "public" at "postgres:5432"
+
+The database is already in sync with the Prisma schema.
+
+Running generate... (Use --skip-generate to skip the generators)
+[2K[1A[2K[GRunning generate... - Prisma Client
+[2K[1A[2K[GΓ£ö Generated Prisma Client (v5.22.0) to ./node_modules/@prisma/client in 271ms
+
+Seeding 20 custom templates into database...
+Γ£à Successfully seeded 20 templates.
+
+> secora-backend@0.1.0 start
+> node src/server.js
+
+≡ƒöæ OpenAI client initialized (live AI mode).
+≡ƒöæ OpenAI client initialized successfully.
+Γ£à Redis connected
+2026-08-26 09:36:14 [32minfo[39m: Γ£à WebSocket initialized
+2026-08-26 09:36:14 [32minfo[39m: 
+============================================================
+2026-08-26 09:36:14 [32minfo[39m: ≡ƒ¢í∩╕Å  SECORA VAPT Platform v2.0.0
+2026-08-26 09:36:14 [32minfo[39m: ============================================================
+2026-08-26 09:36:14 [32minfo[39m: Γ£à Server running on http://localhost:5000
+2026-08-26 09:36:14 [32minfo[39m: ≡ƒôè Environment: production
+2026-08-26 09:36:14 [32minfo[39m: ≡ƒöî WebSocket: Enabled
+2026-08-26 09:36:14 [32minfo[39m: ≡ƒæ╖ Worker status: Stopped
+ΓÅ░ Scheduling CVE updates every 24 hours
+2026-08-26 09:36:14 [32minfo[39m: Γ£à CVE updates: Scheduled (every 24h)
+2026-08-26 09:36:14 [32minfo[39m: [Scheduler] Starting Attack Surface Management Cron Jobs...
+2026-08-26 09:36:14 [32minfo[39m: ============================================================
+
+2026-08-26 09:36:14 [32minfo[39m: ≡ƒôí Available endpoints:
+2026-08-26 09:36:14 [32minfo[39m:    - GET  /api/health          - Health check
+2026-08-26 09:36:14 [32minfo[39m:    - POST /api/auth/register   - User registration
+2026-08-26 09:36:14 [32minfo[39m:    - POST /api/auth/login      - User login
+2026-08-26 09:36:14 [32minfo[39m:    - GET  /api/targets         - List targets
+2026-08-26 09:36:14 [32minfo[39m:    - POST /api/targets         - Create target
+2026-08-26 09:36:14 [32minfo[39m:    - POST /api/scans/start     - Start scan
+2026-08-26 09:36:14 [32minfo[39m:    - GET  /api/scans/:id       - Get scan details
+2026-08-26 09:36:14 [32minfo[39m:    - POST /api/reports/generate - Generate report
+2026-08-26 09:36:14 [32minfo[39m:    - GET  /socket.io/          - WebSocket endpoint
+2026-08-26 09:36:14 [32minfo[39m: 
+============================================================
+
+≡ƒôÑ Starting CVE import from 2026-08-19T09:36:14.162Z to 2026-08-26T09:36:14.162Z
+Γ£à BullMQ queue initialized
+2026-08-26 09:36:14 [32minfo[39m: ::1 - - [26/Aug/2026:09:36:14 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+Γ£à BullMQ worker initialized
+2026-08-26 09:36:15 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:36:15 +0000] "GET /api/scans/38fafc3b-c525-41ce-be21-ce03e0192b45/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+≡ƒôè Progress: 100/2750 CVEs processed
+≡ƒôè Progress: 200/2750 CVEs processed
+≡ƒôè Progress: 300/2750 CVEs processed
+≡ƒôè Progress: 400/2750 CVEs processed
+2026-08-26 09:36:45 [32minfo[39m: ::1 - - [26/Aug/2026:09:36:45 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+docker : npm notice
+At line:1 char:1
++ docker logs secora-backend 2>&1 | Out-File -FilePath backend.log -Enc ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice New major version of npm available! 10.8.2 -> 12.0.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
+npm notice To update run: npm install -g npm@12.0.2
+npm notice
+≡ƒöì Starting scan 38fafc3b-c525-41ce-be21-ce03e0192b45 for https://qa-doctor.swasthx.com/
+Γ¥î Job 382e12b4-386c-4bf0-a286-9f942f7c83bc failed: job stalled more than allowable limit
+≡ƒöö OAST Server started [mode=local]
+   HTTP callbacks: http://localhost:9999
+2026-08-26 09:36:45 [32minfo[39m: ≡ƒöö OAST callback server initialized
+≡ƒôè Job 38fafc3b-c525-41ce-be21-ce03e0192b45 progress: 10%
+≡ƒöì Starting network scan for https://qa-doctor.swasthx.com/
+Γ£à Network scan completed: 0 open ports found
+≡ƒôè Job 38fafc3b-c525-41ce-be21-ce03e0192b45 progress: 25%
+≡ƒôï Checking for API schemas at https://qa-doctor.swasthx.com/
+  ≡ƒôï Schema parsing: 0 endpoints found
+2026-08-26 09:36:47 [32minfo[39m:   ≡ƒôï API schemas: 0 endpoints from specs
+≡ƒò╖∩╕Å  Starting JS-rendering crawler for https://qa-doctor.swasthx.com/
+≡ƒôè Progress: 500/2750 CVEs processed
+Γ£à JS crawler completed: 1 URLs, 0 API endpoints discovered
+≡ƒôè Job 38fafc3b-c525-41ce-be21-ce03e0192b45 progress: 35%
+≡ƒöÄ Discovering hidden parameters across 1 endpoints
+  ≡ƒöÄ Param discovery complete: 0 params found
+≡ƒôè Job 38fafc3b-c525-41ce-be21-ce03e0192b45 progress: 45%
+≡ƒö¼ Starting vulnerability tests for scan 38fafc3b-c525-41ce-be21-ce03e0192b45
+  ≡ƒôï Testing security headers...
+  ≡ƒöÆ Testing TLS configuration...
+  ≡ƒÆë Testing for XSS vulnerabilities...
+  ≡ƒÆë Testing for SQL injection...
+  Γåù∩╕Å  Testing for open redirects...
+≡ƒôè Progress: 600/2750 CVEs processed
+  ≡ƒöæ Testing authentication...
+  ≡ƒôä Testing for information disclosure...
+  ≡ƒîÉ Testing for SSRF...
+  ≡ƒôæ Testing for XXE...
+≡ƒôè Progress: 700/2750 CVEs processed
+2026-08-26 09:37:15 [32minfo[39m: ::1 - - [26/Aug/2026:09:37:15 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+≡ƒôè Progress: 800/2750 CVEs processed
+  Γÿó∩╕Å  Testing for Log4Shell...
+≡ƒôè Progress: 900/2750 CVEs processed
+≡ƒôè Progress: 1000/2750 CVEs processed
+2026-08-26 09:37:45 [32minfo[39m: ::1 - - [26/Aug/2026:09:37:45 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+≡ƒôè Progress: 1100/2750 CVEs processed
+  ≡ƒöÉ Testing for IDOR...
+  ≡ƒöä Testing for CSRF...
+  ≡ƒôü Testing file upload security...
+  ≡ƒº⌐ Testing business logic...
+  ≡ƒôª Testing for Request Smuggling...
+  ≡ƒöæ Testing for JWT Attacks...
+  ≡ƒì¬ Testing for Session Security...
+  ≡ƒô£ Testing custom YAML templates...
+≡ƒôè Progress: 1200/2750 CVEs processed
+  ≡ƒò╕∩╕Å Testing for GraphQL Vulnerabilities...
+  ≡ƒöî Testing for WebSocket Vulnerabilities...
+  ≡ƒÜÇ Testing Rate Limit Evasion...
+2026-08-26 09:38:02 [32minfo[39m: [HeaderEvasion] Testing rate limit bypass on: https://qa-doctor.swasthx.com/
+  ≡ƒîÉ Testing Subdomain Takeover...
+  ≡ƒöæ Testing Credentials...
+  Γÿó∩╕Å Testing Prototype Pollution...
+2026-08-26 09:38:04 [32minfo[39m: [PrototypePollution] Testing endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒôª Testing Deserialization...
+2026-08-26 09:38:04 [32minfo[39m: [Deserialization] Testing endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒôä Testing SSTI...
+2026-08-26 09:38:07 [32minfo[39m: [SSTI] Testing endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒöÉ Testing OAuth...
+  ≡ƒÅÄ∩╕Å Testing Race Conditions...
+  ≡ƒöü Testing DNS Rebinding...
+2026-08-26 09:38:07 [32minfo[39m: [DnsRebinding] Testing endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒùä∩╕Å Testing Cache Poisoning...
+2026-08-26 09:38:07 [32minfo[39m: [CachePoisoning] Testing endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒû▒∩╕Å Testing Clickjacking...
+2026-08-26 09:38:08 [32minfo[39m: [Clickjacking] Testing endpoint for framing: https://qa-doctor.swasthx.com/
+≡ƒôè Progress: 1300/2750 CVEs processed
+  ≡ƒöî Testing HTTP/2 Attacks...
+2026-08-26 09:38:11 [32minfo[39m: [HTTP2] Testing endpoint for HTTP/2 vulnerabilities: https://qa-doctor.swasthx.com/
+  ≡ƒº╝ Testing SOAP/XML...
+  ≡ƒôü Testing File Inclusion...
+  ≡ƒò╕∩╕Å Testing GraphQL Aliasing...
+  ≡ƒùä∩╕Å Testing Web Cache Deception...
+  ≡ƒº¬ Testing HTTP Parameter Pollution...
+2026-08-26 09:38:13 [32minfo[39m: [HPP] Testing HTTP Parameter Pollution on endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒôª Testing Dependency Confusion...
+2026-08-26 09:38:13 [32minfo[39m: [DependencyConfusion] Checking for exposed manifests on: https://qa-doctor.swasthx.com
+  ΓÅ▒∩╕Å Testing Browser Timing Side Channels...
+  ≡ƒöæ Testing JWT Key Confusion...
+  ≡ƒÄú Testing Dangling Markup Injection...
+  ≡ƒ¢í∩╕Å Testing CORS Exploitation...
+2026-08-26 09:38:14 [32minfo[39m: [CORSExploit] Testing exploitable CORS misconfiguration on: https://qa-doctor.swasthx.com/
+  Γ£ë∩╕Å Testing PostMessage Vulnerabilities...
+2026-08-26 09:38:14 [32minfo[39m: [PostMessage] Testing window.postMessage vulnerability on: https://qa-doctor.swasthx.com/
+2026-08-26 09:38:15 [32minfo[39m: ::1 - - [26/Aug/2026:09:38:15 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+  ΓÅ│ Testing Second Order Injection...
+  ≡ƒöù Analyzing Exploit Chains...
+2026-08-26 09:38:20 [32minfo[39m: [ExploitChain] Analyzing 6 findings for exploit chains...
+2026-08-26 09:38:20 [32minfo[39m: [ExploitChain] Found 0 exploit chains.
+Γ£à Completed all tests for scan 38fafc3b-c525-41ce-be21-ce03e0192b45. Found 6 issues.
+Γ£à Vulnerability testing completed: 6 findings
+≡ƒôè Job 38fafc3b-c525-41ce-be21-ce03e0192b45 progress: 70%
+≡ƒöì Starting CVE matching for scan 38fafc3b-c525-41ce-be21-ce03e0192b45
+Γ£à CVE matching completed: 0 CVEs found
+≡ƒôè Job 38fafc3b-c525-41ce-be21-ce03e0192b45 progress: 80%
+≡ƒöù Starting correlation for scan 38fafc3b-c525-41ce-be21-ce03e0192b45
+Γ£à Correlation completed: 6 ΓåÆ 6 findings
+≡ƒôè Job 38fafc3b-c525-41ce-be21-ce03e0192b45 progress: 90%
+≡ƒôè Job 38fafc3b-c525-41ce-be21-ce03e0192b45 progress: 100%
+≡ƒöö OAST Server stopped
+Γ£à Scan 38fafc3b-c525-41ce-be21-ce03e0192b45 completed successfully
+Γ£à Job 38fafc3b-c525-41ce-be21-ce03e0192b45 completed
+≡ƒôè Progress: 1400/2750 CVEs processed
+≡ƒôè Progress: 1500/2750 CVEs processed
+≡ƒôè Progress: 1600/2750 CVEs processed
+2026-08-26 09:38:45 [32minfo[39m: ::1 - - [26/Aug/2026:09:38:45 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+≡ƒôè Progress: 1700/2750 CVEs processed
+≡ƒôè Progress: 1800/2750 CVEs processed
+≡ƒôè Progress: 1900/2750 CVEs processed
+2026-08-26 09:39:15 [32minfo[39m: ::1 - - [26/Aug/2026:09:39:15 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+≡ƒôè Progress: 2000/2750 CVEs processed
+≡ƒôè Progress: 2100/2750 CVEs processed
+≡ƒôè Progress: 2200/2750 CVEs processed
+2026-08-26 09:39:45 [32minfo[39m: ::1 - - [26/Aug/2026:09:39:45 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+≡ƒôè Progress: 2300/2750 CVEs processed
+≡ƒôè Progress: 2400/2750 CVEs processed
+≡ƒôè Progress: 2500/2750 CVEs processed
+2026-08-26 09:40:15 [32minfo[39m: ::1 - - [26/Aug/2026:09:40:15 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+≡ƒôè Progress: 2600/2750 CVEs processed
+≡ƒôè Progress: 2700/2750 CVEs processed
+≡ƒôè Progress: 2750/2750 CVEs processed
+Γ£à CVE import complete: 2750 imported, 0 updated, 0 errors
+2026-08-26 09:40:45 [32minfo[39m: ::1 - - [26/Aug/2026:09:40:45 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+≡ƒôä Generating Phase 6 Enriched PDF from database...
+2026-08-26 09:40:52 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:40:52 +0000] "GET /api/report/38fafc3b-c525-41ce-be21-ce03e0192b45/pdf HTTP/1.1" 200 351837 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:41:16 [32minfo[39m: ::1 - - [26/Aug/2026:09:41:16 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:41:46 [32minfo[39m: ::1 - - [26/Aug/2026:09:41:46 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:42:16 [32minfo[39m: ::1 - - [26/Aug/2026:09:42:16 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:42:46 [32minfo[39m: ::1 - - [26/Aug/2026:09:42:46 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:43:16 [32minfo[39m: ::1 - - [26/Aug/2026:09:43:16 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:43:46 [32minfo[39m: ::1 - - [26/Aug/2026:09:43:46 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:44:16 [32minfo[39m: ::1 - - [26/Aug/2026:09:44:16 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:44:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:34 +0000] "POST /api/targets HTTP/1.1" 201 436 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+Γ£à Scan 8c887e94-5a86-401a-8c37-eb3914288685 enqueued as job 8c887e94-5a86-401a-8c37-eb3914288685
+≡ƒöì Starting scan 8c887e94-5a86-401a-8c37-eb3914288685 for https://qa-doctor.swasthx.com/
+2026-08-26 09:44:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:34 +0000] "POST /api/scans/start HTTP/1.1" 201 866 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+≡ƒöö OAST Server started [mode=local]
+   HTTP callbacks: http://localhost:9999
+2026-08-26 09:44:34 [32minfo[39m: ≡ƒöö OAST callback server initialized
+≡ƒôè Job 8c887e94-5a86-401a-8c37-eb3914288685 progress: 10%
+≡ƒöì Starting network scan for https://qa-doctor.swasthx.com/
+Γ£à Network scan completed: 0 open ports found
+2026-08-26 09:44:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:34 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 200 26 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:34 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 200 218 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+≡ƒôè Job 8c887e94-5a86-401a-8c37-eb3914288685 progress: 25%
+≡ƒôï Checking for API schemas at https://qa-doctor.swasthx.com/
+2026-08-26 09:44:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:34 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 200 209 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:34 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:34 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:34 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:36 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:36 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒôï Schema parsing: 0 endpoints found
+2026-08-26 09:44:37 [32minfo[39m:   ≡ƒôï API schemas: 0 endpoints from specs
+≡ƒò╖∩╕Å  Starting JS-rendering crawler for https://qa-doctor.swasthx.com/
+2026-08-26 09:44:38 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:38 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:39 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:39 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:39 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:40 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:40 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:42 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:42 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:45 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:45 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:45 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:45 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:45 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:45 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:45 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:45 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:46 [32minfo[39m: ::1 - - [26/Aug/2026:09:44:46 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:44:46 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:46 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:49 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:50 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:50 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:50 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:50 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:50 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:50 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:50 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:50 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:52 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:52 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:54 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:56 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:56 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:56 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:56 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:56 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:56 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:56 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:56 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:44:58 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:44:58 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:00 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:02 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:02 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:02 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:02 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:04 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:04 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:06 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:06 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:07 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:07 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:07 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:07 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:07 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:07 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+Γ£à HTTP fallback crawler completed: 1 URLs discovered
+≡ƒôè Job 8c887e94-5a86-401a-8c37-eb3914288685 progress: 35%
+≡ƒöÄ Discovering hidden parameters across 1 endpoints
+2026-08-26 09:45:08 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:08 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 200 215 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:10 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:10 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒöÄ Param discovery complete: 0 params found
+≡ƒôè Job 8c887e94-5a86-401a-8c37-eb3914288685 progress: 45%
+≡ƒö¼ Starting vulnerability tests for scan 8c887e94-5a86-401a-8c37-eb3914288685
+  ≡ƒôï Testing security headers...
+  ≡ƒöÆ Testing TLS configuration...
+  ≡ƒÆë Testing for XSS vulnerabilities...
+  ≡ƒÆë Testing for SQL injection...
+  Γåù∩╕Å  Testing for open redirects...
+2026-08-26 09:45:12 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:12 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 200 217 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:14 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:14 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:14 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:14 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:14 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:14 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:14 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:14 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:16 [32minfo[39m: ::1 - - [26/Aug/2026:09:45:16 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:45:16 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:16 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:18 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:18 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:19 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:19 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:19 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:19 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+ΓÜá∩╕Å JS crawler found 0 URLs. Falling back to HTTP crawler for https://qa-doctor.swasthx.com/...
+2026-08-26 09:45:19 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:19 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒöæ Testing authentication...
+  ≡ƒôä Testing for information disclosure...
+2026-08-26 09:45:20 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:20 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒîÉ Testing for SSRF...
+  ≡ƒôæ Testing for XXE...
+2026-08-26 09:45:22 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:22 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:24 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:24 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:26 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:26 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:26 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:26 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:26 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:26 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:26 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:26 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:28 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:28 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:30 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:30 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:31 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:31 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:31 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:31 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:31 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:31 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:32 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:32 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:34 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:36 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:36 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:37 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:37 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:37 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:37 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:37 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:37 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:39 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:40 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:40 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:43 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:43 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  Γÿó∩╕Å  Testing for Log4Shell...
+2026-08-26 09:45:43 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:43 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:43 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:43 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:43 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:43 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:46 [32minfo[39m: ::1 - - [26/Aug/2026:09:45:46 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:45:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:49 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:49 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:49 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:51 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:51 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:52 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:52 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:54 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:54 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:54 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:54 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:56 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:56 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:45:59 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:45:59 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:00 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:00 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:00 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:00 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:03 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:03 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:04 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:04 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:06 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:06 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:06 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:06 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:06 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:06 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:06 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:06 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:08 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:08 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒöÉ Testing for IDOR...
+  ≡ƒöä Testing for CSRF...
+  ≡ƒôü Testing file upload security...
+2026-08-26 09:46:11 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:11 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒº⌐ Testing business logic...
+  ≡ƒôª Testing for Request Smuggling...
+  ≡ƒöæ Testing for JWT Attacks...
+  ≡ƒì¬ Testing for Session Security...
+  ≡ƒô£ Testing custom YAML templates...
+2026-08-26 09:46:12 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:12 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:12 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:12 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:12 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:12 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:12 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:12 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:14 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:14 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:16 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:16 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:16 [32minfo[39m: ::1 - - [26/Aug/2026:09:46:16 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+  ≡ƒò╕∩╕Å Testing for GraphQL Vulnerabilities...
+  ≡ƒöî Testing for WebSocket Vulnerabilities...
+  ≡ƒÜÇ Testing Rate Limit Evasion...
+2026-08-26 09:46:17 [32minfo[39m: [HeaderEvasion] Testing rate limit bypass on: https://qa-doctor.swasthx.com/
+2026-08-26 09:46:19 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:19 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:19 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:19 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:19 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:19 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:19 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:19 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:20 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:20 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒîÉ Testing Subdomain Takeover...
+  ≡ƒöæ Testing Credentials...
+  Γÿó∩╕Å Testing Prototype Pollution...
+2026-08-26 09:46:21 [32minfo[39m: [PrototypePollution] Testing endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒôª Testing Deserialization...
+2026-08-26 09:46:21 [32minfo[39m: [Deserialization] Testing endpoint: https://qa-doctor.swasthx.com/
+2026-08-26 09:46:23 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:23 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒôä Testing SSTI...
+2026-08-26 09:46:24 [32minfo[39m: [SSTI] Testing endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒöÉ Testing OAuth...
+  ≡ƒÅÄ∩╕Å Testing Race Conditions...
+  ≡ƒöü Testing DNS Rebinding...
+2026-08-26 09:46:24 [32minfo[39m: [DnsRebinding] Testing endpoint: https://qa-doctor.swasthx.com/
+2026-08-26 09:46:25 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:25 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:25 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:25 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:25 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:25 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:25 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:25 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒùä∩╕Å Testing Cache Poisoning...
+2026-08-26 09:46:25 [32minfo[39m: [CachePoisoning] Testing endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒû▒∩╕Å Testing Clickjacking...
+2026-08-26 09:46:26 [32minfo[39m: [Clickjacking] Testing endpoint for framing: https://qa-doctor.swasthx.com/
+2026-08-26 09:46:27 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:27 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:28 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:28 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:31 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:31 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:31 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:31 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:31 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:31 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:31 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:31 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒöî Testing HTTP/2 Attacks...
+2026-08-26 09:46:32 [32minfo[39m: [HTTP2] Testing endpoint for HTTP/2 vulnerabilities: https://qa-doctor.swasthx.com/
+2026-08-26 09:46:32 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:32 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒº╝ Testing SOAP/XML...
+  ≡ƒôü Testing File Inclusion...
+  ≡ƒò╕∩╕Å Testing GraphQL Aliasing...
+  ≡ƒùä∩╕Å Testing Web Cache Deception...
+  ≡ƒº¬ Testing HTTP Parameter Pollution...
+2026-08-26 09:46:34 [32minfo[39m: [HPP] Testing HTTP Parameter Pollution on endpoint: https://qa-doctor.swasthx.com/
+  ≡ƒôª Testing Dependency Confusion...
+2026-08-26 09:46:34 [32minfo[39m: [DependencyConfusion] Checking for exposed manifests on: https://qa-doctor.swasthx.com
+2026-08-26 09:46:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:34 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ΓÅ▒∩╕Å Testing Browser Timing Side Channels...
+  ≡ƒöæ Testing JWT Key Confusion...
+  ≡ƒÄú Testing Dangling Markup Injection...
+  ≡ƒ¢í∩╕Å Testing CORS Exploitation...
+2026-08-26 09:46:35 [32minfo[39m: [CORSExploit] Testing exploitable CORS misconfiguration on: https://qa-doctor.swasthx.com/
+  Γ£ë∩╕Å Testing PostMessage Vulnerabilities...
+2026-08-26 09:46:35 [32minfo[39m: [PostMessage] Testing window.postMessage vulnerability on: https://qa-doctor.swasthx.com/
+2026-08-26 09:46:36 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:36 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:36 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:36 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:36 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:36 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:36 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:36 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:38 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:38 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:40 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:40 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:42 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:42 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:42 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:42 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:42 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:42 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:42 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:42 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:44 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:44 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ΓÅ│ Testing Second Order Injection...
+  ≡ƒöù Analyzing Exploit Chains...
+2026-08-26 09:46:45 [32minfo[39m: [ExploitChain] Analyzing 6 findings for exploit chains...
+2026-08-26 09:46:45 [32minfo[39m: [ExploitChain] Found 0 exploit chains.
+Γ£à Completed all tests for scan 8c887e94-5a86-401a-8c37-eb3914288685. Found 6 issues.
+Γ£à Vulnerability testing completed: 6 findings
+≡ƒôè Job 8c887e94-5a86-401a-8c37-eb3914288685 progress: 70%
+≡ƒöì Starting CVE matching for scan 8c887e94-5a86-401a-8c37-eb3914288685
+Γ£à CVE matching completed: 0 CVEs found
+≡ƒôè Job 8c887e94-5a86-401a-8c37-eb3914288685 progress: 80%
+≡ƒöù Starting correlation for scan 8c887e94-5a86-401a-8c37-eb3914288685
+Γ£à Correlation completed: 6 ΓåÆ 6 findings
+≡ƒôè Job 8c887e94-5a86-401a-8c37-eb3914288685 progress: 90%
+≡ƒôè Job 8c887e94-5a86-401a-8c37-eb3914288685 progress: 100%
+≡ƒöö OAST Server stopped
+Γ£à Scan 8c887e94-5a86-401a-8c37-eb3914288685 completed successfully
+Γ£à Job 8c887e94-5a86-401a-8c37-eb3914288685 completed
+2026-08-26 09:46:46 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:46 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 200 340 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:47 [32minfo[39m: ::1 - - [26/Aug/2026:09:46:47 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:46:48 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:48 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:48 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:48 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:49 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 200 591643 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:49 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:49 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:49 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:50 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:50 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:53 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:53 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:46:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:46:54 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:47:17 [32minfo[39m: ::1 - - [26/Aug/2026:09:47:17 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+≡ƒôä Generating Phase 6 Enriched PDF from database...
+2026-08-26 09:47:31 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:47:31 +0000] "GET /api/report/8c887e94-5a86-401a-8c37-eb3914288685/pdf HTTP/1.1" 200 352041 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:47:47 [32minfo[39m: ::1 - - [26/Aug/2026:09:47:47 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:48:17 [32minfo[39m: ::1 - - [26/Aug/2026:09:48:17 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:48:47 [32minfo[39m: ::1 - - [26/Aug/2026:09:48:47 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:49:17 [32minfo[39m: ::1 - - [26/Aug/2026:09:49:17 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:49:47 [32minfo[39m: ::1 - - [26/Aug/2026:09:49:47 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:50:17 [32minfo[39m: ::1 - - [26/Aug/2026:09:50:17 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:50:47 [32minfo[39m: ::1 - - [26/Aug/2026:09:50:47 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:51:18 [32minfo[39m: ::1 - - [26/Aug/2026:09:51:18 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:51:48 [32minfo[39m: ::1 - - [26/Aug/2026:09:51:48 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:52:18 [32minfo[39m: ::1 - - [26/Aug/2026:09:52:18 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:52:48 [32minfo[39m: ::1 - - [26/Aug/2026:09:52:48 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:53:18 [32minfo[39m: ::1 - - [26/Aug/2026:09:53:18 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:53:48 [32minfo[39m: ::1 - - [26/Aug/2026:09:53:48 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:53:58 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:53:58 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:53:58 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:53:58 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:53:58 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:53:58 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:53:58 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:53:58 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:53:58 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:53:58 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:53:58 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:53:58 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:54:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:54:00 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:54:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:09:54:02 +0000] "GET /api/scans/8c887e94-5a86-401a-8c37-eb3914288685/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 09:54:18 [32minfo[39m: ::1 - - [26/Aug/2026:09:54:18 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:54:48 [32minfo[39m: ::1 - - [26/Aug/2026:09:54:48 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:55:18 [32minfo[39m: ::1 - - [26/Aug/2026:09:55:18 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:55:49 [32minfo[39m: ::1 - - [26/Aug/2026:09:55:49 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:56:19 [32minfo[39m: ::1 - - [26/Aug/2026:09:56:19 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:56:49 [32minfo[39m: ::1 - - [26/Aug/2026:09:56:49 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:57:19 [32minfo[39m: ::1 - - [26/Aug/2026:09:57:19 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:57:49 [32minfo[39m: ::1 - - [26/Aug/2026:09:57:49 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:58:19 [32minfo[39m: ::1 - - [26/Aug/2026:09:58:19 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:58:49 [32minfo[39m: ::1 - - [26/Aug/2026:09:58:49 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:59:19 [32minfo[39m: ::1 - - [26/Aug/2026:09:59:19 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 09:59:50 [32minfo[39m: ::1 - - [26/Aug/2026:09:59:50 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:00:20 [32minfo[39m: ::1 - - [26/Aug/2026:10:00:20 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:00:50 [32minfo[39m: ::1 - - [26/Aug/2026:10:00:50 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:01:20 [32minfo[39m: ::1 - - [26/Aug/2026:10:01:20 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:01:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:34 +0000] "POST /api/targets HTTP/1.1" 201 430 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+Γ£à Scan 8ecad8b5-07ed-47a7-ab12-9477cec2278e enqueued as job 8ecad8b5-07ed-47a7-ab12-9477cec2278e
+≡ƒöì Starting scan 8ecad8b5-07ed-47a7-ab12-9477cec2278e for https://sandbox.hospisys.in
+2026-08-26 10:01:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:34 +0000] "POST /api/scans/start HTTP/1.1" 201 860 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+≡ƒöö OAST Server started [mode=local]
+   HTTP callbacks: http://localhost:9999
+2026-08-26 10:01:34 [32minfo[39m: ≡ƒöö OAST callback server initialized
+2026-08-26 10:01:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 200 197 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+≡ƒôè Job 8ecad8b5-07ed-47a7-ab12-9477cec2278e progress: 10%
+≡ƒöì Starting network scan for https://sandbox.hospisys.in
+2026-08-26 10:01:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 200 26 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+Γ£à Network scan completed: 0 open ports found
+≡ƒôè Job 8ecad8b5-07ed-47a7-ab12-9477cec2278e progress: 25%
+≡ƒôï Checking for API schemas at https://sandbox.hospisys.in
+2026-08-26 10:01:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 200 209 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:36 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:36 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:38 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:38 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:39 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:39 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:39 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒôï Schema parsing: 0 endpoints found
+2026-08-26 10:01:40 [32minfo[39m:   ≡ƒôï API schemas: 0 endpoints from specs
+≡ƒò╖∩╕Å  Starting JS-rendering crawler for https://sandbox.hospisys.in
+2026-08-26 10:01:40 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:40 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:42 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:42 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:44 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:44 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:44 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:44 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:44 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:44 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:44 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:44 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+Γ£à JS crawler completed: 1 URLs, 0 API endpoints discovered
+≡ƒôè Job 8ecad8b5-07ed-47a7-ab12-9477cec2278e progress: 35%
+≡ƒöÄ Discovering hidden parameters across 1 endpoints
+2026-08-26 10:01:46 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:46 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 200 215 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:48 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:48 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:49 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:49 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:49 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:49 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:50 [32minfo[39m: ::1 - - [26/Aug/2026:10:01:50 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:01:50 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:50 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:52 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:52 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒöÄ Param discovery complete: 0 params found
+≡ƒôè Job 8ecad8b5-07ed-47a7-ab12-9477cec2278e progress: 45%
+≡ƒö¼ Starting vulnerability tests for scan 8ecad8b5-07ed-47a7-ab12-9477cec2278e
+  ≡ƒôï Testing security headers...
+  ≡ƒöÆ Testing TLS configuration...
+  ≡ƒÆë Testing for XSS vulnerabilities...
+  ≡ƒÆë Testing for SQL injection...
+  Γåù∩╕Å  Testing for open redirects...
+2026-08-26 10:01:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:54 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 200 217 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:54 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:55 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:55 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:55 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:55 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:56 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:56 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:58 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:58 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:01:59 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:01:59 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:00 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:00 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:00 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:02 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:04 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:04 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:04 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:04 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:05 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:05 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:05 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:05 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒöæ Testing authentication...
+  ≡ƒôä Testing for information disclosure...
+2026-08-26 10:02:06 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:06 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:08 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:08 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:11 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:11 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:11 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:11 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:11 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:11 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:11 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:11 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:13 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:13 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:14 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:14 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:16 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:16 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:16 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:16 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:16 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:16 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:16 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:16 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:18 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:18 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:20 [32minfo[39m: ::1 - - [26/Aug/2026:10:02:20 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:02:21 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:21 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:21 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:21 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:21 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:21 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:21 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:21 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:22 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:22 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:25 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:25 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒîÉ Testing for SSRF...
+  ≡ƒôæ Testing for XXE...
+2026-08-26 10:02:26 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:26 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:27 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:27 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:27 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:27 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:27 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:27 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:28 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:28 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:30 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:30 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:32 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:32 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:36 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:36 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:38 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:38 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:39 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:39 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:39 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:39 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:41 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:41 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:42 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:42 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:45 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:45 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:45 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:45 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:45 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:45 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:45 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:45 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:46 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:46 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:48 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:48 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  Γÿó∩╕Å  Testing for Log4Shell...
+2026-08-26 10:02:50 [32minfo[39m: ::1 - - [26/Aug/2026:10:02:50 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:02:50 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:50 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:52 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:52 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:52 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:52 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:52 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:52 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:52 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:52 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:54 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:56 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:56 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:57 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:57 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:57 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:57 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:57 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:57 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:02:58 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:02:58 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:00 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:02 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:02 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:02 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:02 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:04 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:04 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:06 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:06 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:07 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:07 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:07 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:07 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:07 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:07 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:08 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:08 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:10 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:10 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:12 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:12 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:12 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:12 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:12 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:12 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:12 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:12 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:14 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:14 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:16 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:16 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:17 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:17 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:17 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:17 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:17 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:17 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒöÉ Testing for IDOR...
+  ≡ƒöä Testing for CSRF...
+  ≡ƒôü Testing file upload security...
+  ≡ƒº⌐ Testing business logic...
+  ≡ƒôª Testing for Request Smuggling...
+  ≡ƒöæ Testing for JWT Attacks...
+  ≡ƒì¬ Testing for Session Security...
+  ≡ƒô£ Testing custom YAML templates...
+2026-08-26 10:03:18 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:18 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:20 [32minfo[39m: ::1 - - [26/Aug/2026:10:03:20 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:03:20 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:20 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:22 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:22 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:22 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:22 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:23 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:23 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:23 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:23 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:24 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:24 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:26 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:26 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:28 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:28 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:28 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:28 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:28 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:28 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:28 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:28 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:30 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:30 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒò╕∩╕Å Testing for GraphQL Vulnerabilities...
+  ≡ƒöî Testing for WebSocket Vulnerabilities...
+  ≡ƒÜÇ Testing Rate Limit Evasion...
+2026-08-26 10:03:32 [32minfo[39m: [HeaderEvasion] Testing rate limit bypass on: https://sandbox.hospisys.in
+2026-08-26 10:03:32 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:32 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:34 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:34 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒîÉ Testing Subdomain Takeover...
+  ≡ƒöæ Testing Credentials...
+  Γÿó∩╕Å Testing Prototype Pollution...
+2026-08-26 10:03:37 [32minfo[39m: [PrototypePollution] Testing endpoint: https://sandbox.hospisys.in
+  ≡ƒôª Testing Deserialization...
+2026-08-26 10:03:37 [32minfo[39m: [Deserialization] Testing endpoint: https://sandbox.hospisys.in
+2026-08-26 10:03:37 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:37 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:38 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:38 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒôä Testing SSTI...
+2026-08-26 10:03:40 [32minfo[39m: [SSTI] Testing endpoint: https://sandbox.hospisys.in
+  ≡ƒöÉ Testing OAuth...
+  ≡ƒÅÄ∩╕Å Testing Race Conditions...
+  ≡ƒöü Testing DNS Rebinding...
+2026-08-26 10:03:40 [32minfo[39m: [DnsRebinding] Testing endpoint: https://sandbox.hospisys.in
+  ≡ƒùä∩╕Å Testing Cache Poisoning...
+2026-08-26 10:03:40 [32minfo[39m: [CachePoisoning] Testing endpoint: https://sandbox.hospisys.in
+2026-08-26 10:03:41 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:41 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:41 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:41 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:41 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:41 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:41 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:41 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒû▒∩╕Å Testing Clickjacking...
+2026-08-26 10:03:41 [32minfo[39m: [Clickjacking] Testing endpoint for framing: https://sandbox.hospisys.in
+2026-08-26 10:03:42 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:42 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:45 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:45 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒöî Testing HTTP/2 Attacks...
+2026-08-26 10:03:45 [32minfo[39m: [HTTP2] Testing endpoint for HTTP/2 vulnerabilities: https://sandbox.hospisys.in
+2026-08-26 10:03:46 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:46 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:46 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:46 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:46 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:46 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:46 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:46 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ≡ƒº╝ Testing SOAP/XML...
+  ≡ƒôü Testing File Inclusion...
+  ≡ƒò╕∩╕Å Testing GraphQL Aliasing...
+  ≡ƒùä∩╕Å Testing Web Cache Deception...
+  ≡ƒº¬ Testing HTTP Parameter Pollution...
+2026-08-26 10:03:47 [32minfo[39m: [HPP] Testing HTTP Parameter Pollution on endpoint: https://sandbox.hospisys.in
+  ≡ƒôª Testing Dependency Confusion...
+2026-08-26 10:03:47 [32minfo[39m: [DependencyConfusion] Checking for exposed manifests on: https://sandbox.hospisys.in
+2026-08-26 10:03:48 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:48 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ΓÅ▒∩╕Å Testing Browser Timing Side Channels...
+  ≡ƒöæ Testing JWT Key Confusion...
+  ≡ƒÄú Testing Dangling Markup Injection...
+  ≡ƒ¢í∩╕Å Testing CORS Exploitation...
+2026-08-26 10:03:49 [32minfo[39m: [CORSExploit] Testing exploitable CORS misconfiguration on: https://sandbox.hospisys.in
+  Γ£ë∩╕Å Testing PostMessage Vulnerabilities...
+2026-08-26 10:03:49 [32minfo[39m: [PostMessage] Testing window.postMessage vulnerability on: https://sandbox.hospisys.in
+2026-08-26 10:03:50 [32minfo[39m: ::1 - - [26/Aug/2026:10:03:50 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:03:50 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:50 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:51 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:51 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:51 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:51 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:51 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:51 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:52 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:52 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:54 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:54 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  ΓÅ│ Testing Second Order Injection...
+  ≡ƒöù Analyzing Exploit Chains...
+2026-08-26 10:03:55 [32minfo[39m: [ExploitChain] Analyzing 16 findings for exploit chains...
+2026-08-26 10:03:55 [31merror[39m: Vulnerability testing engine failed: Cannot read properties of undefined (reading 'toLowerCase')
+≡ƒôè Job 8ecad8b5-07ed-47a7-ab12-9477cec2278e progress: 70%
+≡ƒöì Starting CVE matching for scan 8ecad8b5-07ed-47a7-ab12-9477cec2278e
+Γ£à CVE matching completed: 0 CVEs found
+≡ƒôè Job 8ecad8b5-07ed-47a7-ab12-9477cec2278e progress: 80%
+≡ƒöù Starting correlation for scan 8ecad8b5-07ed-47a7-ab12-9477cec2278e
+Γ£à Correlation completed: 0 ΓåÆ 0 findings
+≡ƒôè Job 8ecad8b5-07ed-47a7-ab12-9477cec2278e progress: 90%
+≡ƒôè Job 8ecad8b5-07ed-47a7-ab12-9477cec2278e progress: 100%
+≡ƒöö OAST Server stopped
+Γ£à Scan 8ecad8b5-07ed-47a7-ab12-9477cec2278e completed successfully
+Γ£à Job 8ecad8b5-07ed-47a7-ab12-9477cec2278e completed
+2026-08-26 10:03:57 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:57 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 200 340 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:57 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:57 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:57 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:57 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:57 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:57 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:57 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:57 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:57 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:57 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/findings HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:03:59 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:03:59 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:04:00 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:04:00 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:04:02 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:04:02 +0000] "GET /api/scans/8ecad8b5-07ed-47a7-ab12-9477cec2278e/status HTTP/1.1" 304 - "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:04:20 [32minfo[39m: ::1 - - [26/Aug/2026:10:04:20 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+≡ƒôä Generating Phase 6 Enriched PDF from database...
+2026-08-26 10:04:35 [32minfo[39m: ::ffff:172.19.0.1 - - [26/Aug/2026:10:04:35 +0000] "GET /api/report/8ecad8b5-07ed-47a7-ab12-9477cec2278e/pdf HTTP/1.1" 200 125534 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+2026-08-26 10:04:51 [32minfo[39m: ::1 - - [26/Aug/2026:10:04:51 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:05:21 [32minfo[39m: ::1 - - [26/Aug/2026:10:05:21 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:05:51 [32minfo[39m: ::1 - - [26/Aug/2026:10:05:51 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:06:21 [32minfo[39m: ::1 - - [26/Aug/2026:10:06:21 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:06:51 [32minfo[39m: ::1 - - [26/Aug/2026:10:06:51 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"
+2026-08-26 10:07:21 [32minfo[39m: ::1 - - [26/Aug/2026:10:07:21 +0000] "GET /api/health HTTP/1.1" 200 179 "-" "-"

@@ -190,6 +190,11 @@ export default function LoginPage() {
                                             required
                                         />
                                     </div>
+                                    <div className="flex justify-end mt-1">
+                                        <a href="/forgot-password" className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors">
+                                            Forgot password?
+                                        </a>
+                                    </div>
                                 </div>
 
                                 <NeonButton type="submit" className="w-full" disabled={isLoading}>
