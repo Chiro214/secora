@@ -39,7 +39,8 @@ export default function SignupPage() {
 
                 setShowSuccess(true);
                 setTimeout(() => {
-                    login(data.token); // Use context login
+                    const redirectPath = (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('redirect') : null) || '/dashboard';
+                    login(data.token, redirectPath);
                 }, 2000);
             } else {
                 const error = await response.json();

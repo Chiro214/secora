@@ -256,7 +256,13 @@ export default function ScanDetailsPage({ params }: { params: Promise<{ id: stri
                             <CardContent className="p-6">
                                 <h3 className="text-lg font-bold text-white mb-2">AI Insights</h3>
                                 <p className="text-sm text-muted-foreground mb-4">
-                                    Our AI detected 3 critical patterns that match recent CVEs. Immediate patching recommended.
+                                    {summary?.stats?.critical && summary.stats.critical > 0
+                                        ? `Our engine detected ${summary.stats.critical} critical security pattern${summary.stats.critical > 1 ? 's' : ''}. Immediate patching recommended.`
+                                        : summary?.stats?.high && summary.stats.high > 0
+                                        ? `Our engine detected ${summary.stats.high} high-severity issue${summary.stats.high > 1 ? 's' : ''}. Remediate before production deployment.`
+                                        : summary?.vulnerabilities?.length && summary.vulnerabilities.length > 0
+                                        ? `Our engine verified ${summary.vulnerabilities.length} security advisory finding${summary.vulnerabilities.length > 1 ? 's' : ''}. Review recommendations below.`
+                                        : 'Perimeter evaluated. No high-risk vulnerability patterns detected.'}
                                 </p>
                                 <NeonButton size="sm" variant="outline" className="w-full" onClick={scrollToRemediation}>View Details</NeonButton>
                             </CardContent>

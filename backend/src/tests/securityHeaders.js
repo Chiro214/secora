@@ -1,4 +1,4 @@
-// backend/src/tests/securityHeaders.js
+// backend/src/tests/securityHeaders.js — Precision Hardened
 import axios from 'axios';
 import { captureHeaders } from '../utils/screenshotCapture.js';
 
@@ -21,12 +21,9 @@ export async function testSecurityHeaders(endpoint) {
             validateStatus: () => true
         });
         
-        const headers = response.headers;
-        
-        // Determine which security headers are missing for the consolidated screenshot
+        const headers = response.headers || {};
         const missingHeaders = SECURITY_HEADERS.filter(h => !headers[h]);
 
-        // Capture a single consolidated screenshot for all header findings
         let headerScreenshot = null;
         if (missingHeaders.length > 0) {
             try {
@@ -37,7 +34,6 @@ export async function testSecurityHeaders(endpoint) {
             }
         }
 
-        // Helper to build evidence array with optional screenshot
         function buildEvidence(textEvidence) {
             const ev = [textEvidence];
             if (headerScreenshot) {
@@ -50,13 +46,13 @@ export async function testSecurityHeaders(endpoint) {
             return ev;
         }
 
-        // Check for missing security headers
-        if (!headers['strict-transport-security']) {
+        // 1. Strict-Transport-Security (HSTS)
+        if (!headers['strict-transport-security'] && endpoint.url.startsWith('https:')) {
             findings.push({
                 assetId: endpoint.assetId,
                 endpointId: endpoint.id,
                 title: 'Missing Strict-Transport-Security Header',
-                description: 'The Strict-Transport-Security (HSTS) header is not set, which may allow man-in-the-middle attacks.',
+                description: 'The Strict-Transport-Security (HSTS) header is not set on this HTTPS endpoint, allowing potential SSL-stripping and man-in-the-middle attacks.',
                 category: 'SECURITY_MISCONFIG',
                 severity: 'MEDIUM',
                 cvss: 5.3,
@@ -75,36 +71,68 @@ export async function testSecurityHeaders(endpoint) {
             });
         }
         
+        // 2. Content-Security-Policy (CSP)
         if (!headers['content-security-policy']) {
-            findings.push({
-                assetId: endpoint.assetId,
-                endpointId: endpoint.id,
-                title: 'Missing Content-Security-Policy Header',
-                description: 'No Content-Security-Policy header found, increasing risk of XSS and data injection attacks.',
-                category: 'SECURITY_MISCONFIG',
-                severity: 'HIGH',
-                cvss: 6.5,
-                owasp: 'A05:2021',
-                cwe: 'CWE-693',
-                remediation: 'Implement a Content-Security-Policy header: Content-Security-Policy: default-src \'self\'; script-src \'self\' \'unsafe-inline\';',
-                references: ['https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP'],
-                detectedBy: 'security-headers-test',
-                confidence: 100,
-                exploit: { screenshots: headerScreenshot ? [headerScreenshot] : [] },
-                evidence: buildEvidence({
-                    type: 'RESPONSE',
-                    title: 'Missing CSP Header',
-                    content: `URL: ${endpoint.url}\nNo CSP header present`
-                })
-            });
+            const reportOnly = headers['content-security-policy-report-only'];
+            if (reportOnly) {
+                findings.push({
+                    assetId: endpoint.assetId,
+                    endpointId: endpoint.id,
+                    title: 'Content-Security-Policy in Report-Only Mode',
+                    description: 'A Content-Security-Policy-Report-Only header is configured. While violations are monitored, policies are not actively enforced in user browsers. Transition directives to the standard Content-Security-Policy header to enforce defense-in-depth blocking.',
+                    category: 'SECURITY_MISCONFIG',
+                    severity: 'LOW',
+                    cvss: 3.4,
+                    owasp: 'A05:2021',
+                    cwe: 'CWE-693',
+                    remediation: 'Migrate validated directives from Content-Security-Policy-Report-Only to Content-Security-Policy: default-src \'self\'; script-src \'self\';',
+                    references: ['https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP'],
+                    detectedBy: 'security-headers-test',
+                    confidence: 100,
+                    exploit: { screenshots: headerScreenshot ? [headerScreenshot] : [] },
+                    evidence: buildEvidence({
+                        type: 'RESPONSE',
+                        title: 'CSP Report-Only Active',
+                        content: `URL: ${endpoint.url}\nContent-Security-Policy-Report-Only: ${reportOnly}`
+                    })
+                });
+            } else {
+                findings.push({
+                    assetId: endpoint.assetId,
+                    endpointId: endpoint.id,
+                    title: 'Missing Content-Security-Policy Header',
+                    description: 'No Content-Security-Policy header was detected. CSP provides essential defense-in-depth against Cross-Site Scripting (XSS), malicious framing, and unauthorized data exfiltration.',
+                    category: 'SECURITY_MISCONFIG',
+                    severity: 'MEDIUM',
+                    cvss: 4.3,
+                    owasp: 'A05:2021',
+                    cwe: 'CWE-693',
+                    remediation: 'Implement a Content-Security-Policy header: Content-Security-Policy: default-src \'self\'; script-src \'self\'; object-src \'none\';',
+                    references: ['https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP'],
+                    detectedBy: 'security-headers-test',
+                    confidence: 100,
+                    exploit: { screenshots: headerScreenshot ? [headerScreenshot] : [] },
+                    evidence: buildEvidence({
+                        type: 'RESPONSE',
+                        title: 'Missing CSP Header',
+                        content: `URL: ${endpoint.url}\nNo CSP header present in response`
+                    })
+                });
+            }
         }
         
-        if (!headers['x-frame-options'] && !headers['content-security-policy']?.includes('frame-ancestors')) {
+        // 3. Clickjacking Protection (X-Frame-Options or CSP frame-ancestors)
+        const xfo = (headers['x-frame-options'] || '').toUpperCase();
+        const csp = (headers['content-security-policy'] || '').toLowerCase();
+        const hasClickjackingDefense = xfo.includes('DENY') || xfo.includes('SAMEORIGIN') || 
+            (csp.includes('frame-ancestors') && (csp.includes("'none'") || csp.includes("'self'")));
+
+        if (!hasClickjackingDefense) {
             findings.push({
                 assetId: endpoint.assetId,
                 endpointId: endpoint.id,
-                title: 'Missing Clickjacking Protection',
-                description: 'No X-Frame-Options or CSP frame-ancestors directive found, making the site vulnerable to clickjacking attacks.',
+                title: 'Missing Clickjacking Protection Header',
+                description: 'Neither X-Frame-Options (DENY/SAMEORIGIN) nor Content-Security-Policy frame-ancestors is present to protect the page from clickjacking (UI redressing).',
                 category: 'SECURITY_MISCONFIG',
                 severity: 'MEDIUM',
                 cvss: 4.3,
@@ -118,17 +146,18 @@ export async function testSecurityHeaders(endpoint) {
                 evidence: buildEvidence({
                     type: 'RESPONSE',
                     title: 'Missing Clickjacking Protection',
-                    content: `URL: ${endpoint.url}\nNo X-Frame-Options or frame-ancestors directive`
+                    content: `URL: ${endpoint.url}\nNo X-Frame-Options or frame-ancestors directive found`
                 })
             });
         }
         
+        // 4. X-Content-Type-Options
         if (!headers['x-content-type-options']) {
             findings.push({
                 assetId: endpoint.assetId,
                 endpointId: endpoint.id,
                 title: 'Missing X-Content-Type-Options Header',
-                description: 'The X-Content-Type-Options header is not set, allowing MIME-sniffing attacks.',
+                description: 'The X-Content-Type-Options header is not set to "nosniff", allowing older browsers to perform MIME-type sniffing and execute content incorrectly.',
                 category: 'SECURITY_MISCONFIG',
                 severity: 'LOW',
                 cvss: 3.7,
@@ -147,19 +176,19 @@ export async function testSecurityHeaders(endpoint) {
             });
         }
         
-        // Check for information disclosure headers
+        // 5. Information disclosure headers
         if (headers['server']) {
             findings.push({
                 assetId: endpoint.assetId,
                 endpointId: endpoint.id,
                 title: 'Server Header Information Disclosure',
-                description: `Server header reveals server information: ${headers['server']}`,
+                description: `The Server response header reveals server software and version details: ${headers['server']}`,
                 category: 'INFORMATION_DISCLOSURE',
                 severity: 'LOW',
                 cvss: 2.7,
                 owasp: 'A01:2021',
                 cwe: 'CWE-200',
-                remediation: 'Remove or obfuscate the Server header to prevent information disclosure',
+                remediation: 'Remove or sanitize the Server header in web server configuration.',
                 references: [],
                 detectedBy: 'security-headers-test',
                 confidence: 100,
@@ -177,13 +206,13 @@ export async function testSecurityHeaders(endpoint) {
                 assetId: endpoint.assetId,
                 endpointId: endpoint.id,
                 title: 'X-Powered-By Header Information Disclosure',
-                description: `X-Powered-By header reveals technology stack: ${headers['x-powered-by']}`,
+                description: `The X-Powered-By header discloses backend technology details: ${headers['x-powered-by']}`,
                 category: 'INFORMATION_DISCLOSURE',
                 severity: 'LOW',
                 cvss: 2.7,
                 owasp: 'A01:2021',
                 cwe: 'CWE-200',
-                remediation: 'Remove the X-Powered-By header',
+                remediation: 'Disable the X-Powered-By header in application framework settings.',
                 references: [],
                 detectedBy: 'security-headers-test',
                 confidence: 100,
@@ -202,3 +231,5 @@ export async function testSecurityHeaders(endpoint) {
     
     return findings;
 }
+
+export default testSecurityHeaders;

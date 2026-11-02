@@ -1,4 +1,5 @@
 import { logger } from '../utils/logger.js';
+import axios from 'axios';
 import puppeteer from 'puppeteer';
 import fs from 'fs/promises';
 import path from 'path';
@@ -12,11 +13,39 @@ export async function testClickjacking(endpoint, options = {}) {
 
     logger.info(`[Clickjacking] Testing endpoint for framing: ${endpoint.url}`);
 
+    // Step 1: Pre-flight RFC header verification
+    // According to RFC 7034 & W3C CSP Level 2/3, X-Frame-Options (DENY/SAMEORIGIN)
+    // or CSP frame-ancestors ('none'/'self') strictly prevent third-party cross-origin embedding.
+    try {
+        const headerCheck = await axios.get(endpoint.url, {
+            headers: endpoint.headers || {},
+            timeout: 10000,
+            validateStatus: () => true,
+            maxRedirects: 3
+        });
+
+        const headers = headerCheck.headers || {};
+        const xfo = (headers['x-frame-options'] || '').toUpperCase();
+        const csp = (headers['content-security-policy'] || '').toLowerCase();
+
+        const hasStrictXfo = xfo.includes('DENY') || xfo.includes('SAMEORIGIN');
+        const hasStrictCsp = csp.includes('frame-ancestors') && 
+            (csp.includes("'none'") || csp.includes("'self'"));
+
+        if (hasStrictXfo || hasStrictCsp) {
+            logger.info(`[Clickjacking] Target ${endpoint.url} is protected by headers (XFO: "${xfo || 'none'}", CSP frame-ancestors: ${hasStrictCsp ? 'yes' : 'no'}). Skipping framing.`);
+            return findings;
+        }
+    } catch (headErr) {
+        logger.debug(`[Clickjacking] Header pre-check failed: ${headErr.message}`);
+    }
+
+    // Step 2: Live Browser Verification in standard security context
     let browser;
     try {
         browser = await puppeteer.launch({ 
             headless: "new",
-            args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-web-security'] 
+            args: ['--no-sandbox', '--disable-setuid-sandbox'] 
         });
         
         const page = await browser.newPage();
@@ -47,24 +76,15 @@ export async function testClickjacking(endpoint, options = {}) {
                         left: 0;
                         width: 100vw;
                         height: 100vh;
-                        opacity: 0.1; /* Almost invisible */
+                        opacity: 0.1;
                         z-index: 2;
                         border: none;
-                    }
-                    /* Double framing to bypass some framebusting scripts */
-                    .outer-iframe {
-                         width: 100vw;
-                         height: 100vh;
-                         border: none;
                     }
                 </style>
             </head>
             <body>
                 <div class="fake-button">CLICK HERE TO WIN $1000!</div>
-                
-                <!-- Standard Framing -->
                 <iframe id="testFrame" class="target-iframe" src="${endpoint.url}"></iframe>
-                
             </body>
             </html>
         `;
@@ -75,23 +95,18 @@ export async function testClickjacking(endpoint, options = {}) {
         // Wait a moment for the iframe to attempt to load
         await new Promise(r => setTimeout(r, 2000));
 
-        // Evaluate if the iframe successfully loaded the content or if framebusting occurred
+        // Evaluate if the iframe successfully loaded content without browser policy blocks
         const frameStatus = await page.evaluate(() => {
             const iframe = document.getElementById('testFrame');
             if (!iframe) return { loaded: false, reason: 'No iframe element' };
             
             try {
-                // If X-Frame-Options is DENY or SAMEORIGIN, the browser will refuse to load it, 
-                // but Puppeteer (especially with disable-web-security) might behave slightly differently.
-                // However, a true framebust script might navigate the top window.
-                
-                // Check if the top window location changed (framebusting)
                 if (window.location.href !== 'about:blank' && !window.location.href.startsWith('data:')) {
                      return { loaded: false, reason: 'Framebusting script navigated top window' };
                 }
                 
-                // If it's still here, we assume it loaded (or the browser blocked it via headers, which we can check via network events).
-                // But since we want to prove interactability, let's just see if we can click it.
+                // In Chromium with web security enabled, cross-origin frame access throws SecurityError,
+                // but the frame element itself has contentDocument === null or about:blank if blocked by XFO.
                 return { loaded: true };
             } catch (e) {
                 return { loaded: false, reason: e.toString() };
@@ -99,7 +114,6 @@ export async function testClickjacking(endpoint, options = {}) {
         });
 
         if (frameStatus.loaded) {
-            // Take a screenshot as visual evidence
             const reportsDir = path.join(process.cwd(), 'reports', 'screenshots');
             await fs.mkdir(reportsDir, { recursive: true });
             
@@ -110,14 +124,14 @@ export async function testClickjacking(endpoint, options = {}) {
 
             findings.push({
                 title: 'Clickjacking (UI Redressing) Vulnerability',
-                description: `The application can be successfully embedded within an iframe on an external domain. An attacker can use an invisible overlay (opacity: 0.1) to trick users into clicking sensitive buttons or submitting forms on the target site while they believe they are interacting with the attacker's site.`,
+                description: `The application can be embedded within an iframe on an external domain. Neither X-Frame-Options nor Content-Security-Policy frame-ancestors is present to protect users from UI redressing and click hijacking attacks.`,
                 category: 'SECURITY_MISCONFIG',
                 severity: 'MEDIUM',
                 cvss: 5.4,
                 detectedBy: 'clickjacking-engine',
-                confidence: 90,
+                confidence: 95,
                 evidence: [
-                    { type: 'LOG', title: 'Puppeteer Analysis', content: `Target page loaded successfully in an iframe without triggering framebusting scripts or X-Frame-Options blocks.` },
+                    { type: 'LOG', title: 'Puppeteer Analysis', content: `Target page loaded successfully in an iframe without triggering framebusting scripts or X-Frame-Options blocks in standard Chromium.` },
                     { type: 'SCREENSHOT', title: 'Visual Evidence', content: screenshotPath }
                 ],
                 remediation: 'Implement Content Security Policy (CSP) with the `frame-ancestors` directive (e.g., `Content-Security-Policy: frame-ancestors \'self\';`). As a fallback for older browsers, set the `X-Frame-Options` header to `DENY` or `SAMEORIGIN`.'

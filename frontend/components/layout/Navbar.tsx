@@ -95,7 +95,7 @@ export function Navbar() {
                             Login
                         </motion.span>
                     </Link>
-                    <Link href="/scan">
+                    <Link href="/scan/new">
                         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                             <NeonButton size="sm" className="relative overflow-hidden group">
                                 <motion.div

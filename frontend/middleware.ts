@@ -4,26 +4,38 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
-    // We only protect the dashboard and scan routes
-    if (pathname.startsWith('/dashboard') || pathname.startsWith('/scan')) {
-        // Next.js middleware doesn't easily read localStorage (it runs on the server edge),
-        // but it CAN read cookies. Our frontend currently uses localStorage for the JWT.
-        // Wait, if we use localStorage, we CANNOT protect it via Next.js Edge Middleware easily
-        // unless we migrate the token to a cookie.
-        // Alternatively, we can let the client-side handle the redirect using a wrapper.
-        // Since the current app uses localStorage.setItem('token', ...), the edge middleware 
-        // won't see any cookies unless we explicitly set them.
-        
-        // Let's check if the 'token' cookie exists (in case we decide to set it).
-        const hasCookieToken = request.cookies.has('token');
-        
-        // As a fallback for localStorage-only auth, we can't reliably block here at the edge.
-        // But we will add it just in case we move to cookies.
+    const isProtected = pathname.startsWith('/dashboard') || 
+                        pathname.startsWith('/scan') || 
+                        pathname.startsWith('/scans') || 
+                        pathname.startsWith('/targets') || 
+                        pathname.startsWith('/reports') ||
+                        pathname.startsWith('/intruder') ||
+                        pathname.startsWith('/repeater') ||
+                        pathname.startsWith('/proxy');
+
+    if (isProtected) {
+        const token = request.cookies.get('secora_token')?.value || request.cookies.get('token')?.value;
+
+        // If no authenticated session cookie is present, redirect strictly to /login
+        if (!token) {
+            const loginUrl = new URL('/login', request.url);
+            loginUrl.searchParams.set('redirect', pathname);
+            return NextResponse.redirect(loginUrl);
+        }
     }
-    
+
     return NextResponse.next();
 }
 
 export const config = {
-    matcher: ['/dashboard/:path*', '/scan/:path*'],
+    matcher: [
+        '/dashboard/:path*', 
+        '/scan/:path*', 
+        '/scans/:path*', 
+        '/targets/:path*', 
+        '/reports/:path*',
+        '/intruder/:path*',
+        '/repeater/:path*',
+        '/proxy/:path*'
+    ],
 };

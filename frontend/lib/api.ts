@@ -97,7 +97,7 @@ export const scanService = {
     /**
      * Start a real vulnerability scan against the backend
      */
-    startScan: async (url: string): Promise<ScanResult> => {
+    startScan: async (url: string, scanConfig?: any): Promise<ScanResult> => {
         console.log(`🔍 Starting Aggressive Pipeline scan for ${url}`);
 
         try {
@@ -130,7 +130,8 @@ export const scanService = {
             try {
                 response = await axios.post(`${API_BASE_URL}/api/scans/start`, {
                     targetId: targetRes.data.id,
-                    profile: 'FULL_VAPT'
+                    profile: scanConfig?.profile || 'FULL_VAPT',
+                    config: scanConfig?.config !== undefined ? scanConfig.config : (scanConfig || {})
                 }, { headers });
             } catch (initialError: any) {
                 throw initialError;
@@ -389,7 +390,7 @@ function generateExecutiveSummary(
         return `Security scan of ${url} completed successfully with no vulnerabilities detected. The target demonstrates good security posture.`;
     }
 
-    let summary = `Security assessment of ${url} identified ${total} vulnerability${total > 1 ? 'ies' : 'y'}. `;
+    let summary = `Security assessment of ${url} identified ${total} ${total === 1 ? 'vulnerability' : 'vulnerabilities'}. `;
 
     if (stats.critical > 0) {
         summary += `⚠️ CRITICAL: ${stats.critical} critical issue${stats.critical > 1 ? 's' : ''} requiring immediate attention. `;

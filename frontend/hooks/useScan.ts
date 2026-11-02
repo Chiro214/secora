@@ -7,11 +7,11 @@ export function useScan() {
     const [error, setError] = useState<string | null>(null);
     const router = useRouter();
 
-    const startScan = async (url: string) => {
+    const startScan = async (url: string, scanConfig?: any) => {
         setIsScanning(true);
         setError(null);
         try {
-            const result = await scanService.startScan(url);
+            const result = await scanService.startScan(url, scanConfig);
             if (result && result.scanId) {
                 scanService.getSummary(result.scanId).catch(console.error);
                 scanService.getRemediation(result.scanId).catch(console.error);

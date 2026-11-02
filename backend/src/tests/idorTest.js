@@ -1,5 +1,5 @@
-// backend/src/tests/idorTest.js
-// Insecure Direct Object Reference (IDOR) detection
+// backend/src/tests/idorTest.js — Precision Hardened
+// Insecure Direct Object Reference (IDOR / BOLA) detection
 import axios from 'axios';
 
 const ID_PATTERNS = [
@@ -15,7 +15,7 @@ export async function testIDOR(endpoint, options = {}) {
     const timeout = options.timeout || 10000;
     const accounts = options.accounts || null; // { primary: { headers }, secondary: { headers } }
 
-    if (!accounts) return findings; // IDOR requires multi-account testing
+    if (!accounts) return findings; // True IDOR requires multi-account credentials
 
     const url = endpoint.url;
 
@@ -32,7 +32,7 @@ export async function testIDOR(endpoint, options = {}) {
             try {
                 const resp = await axios.get(testUrl, {
                     timeout, validateStatus: () => true,
-                    headers: { ...accounts.secondary.headers } // Assuming secondary doesn't have access to original
+                    headers: { ...accounts.secondary.headers }
                 });
 
                 if (resp.status >= 200 && resp.status < 300) {
@@ -43,7 +43,7 @@ export async function testIDOR(endpoint, options = {}) {
                         category: 'BROKEN_ACCESS', severity: 'HIGH', cvss: 7.5,
                         owasp: 'A01:2021', cwe: 'CWE-639',
                         remediation: 'Ensure consistent authorization policies are enforced across all active API versions. Deprecate and remove unsupported versions.',
-                        detectedBy: 'idor-engine', confidence: 90,
+                        detectedBy: 'idor-engine', confidence: 95,
                         evidence: [
                             { type: 'REQUEST', title: 'Version Substitution', content: `Original: ${url}\nTested: ${testUrl}\nBypassed via version: ${v}` },
                             { type: 'RESPONSE', title: 'Valid Response', content: `Status: ${resp.status}\nBody: ${JSON.stringify(resp.data).substring(0, 300)}` }
@@ -62,78 +62,55 @@ export async function testIDOR(endpoint, options = {}) {
         const originalId = match[1];
         const isNumeric = /^\d+$/.test(originalId);
 
-        // Test horizontal IDOR: access with different user's session
+        // Test Horizontal IDOR (User B accessing User A's private resource)
         try {
-            // Request with primary account's auth (should succeed)
+            // Request with primary account's auth
             const primaryResp = await axios.get(url, {
                 timeout, validateStatus: () => true,
                 headers: { ...accounts.primary.headers }
             });
 
             if (primaryResp.status !== 200) continue;
+            const primaryBody = JSON.stringify(primaryResp.data);
 
-            // Same request with secondary account's auth (should fail for private resources)
+            // Step 1: Check if the resource is public without authentication
+            const unauthResp = await axios.get(url, { timeout, validateStatus: () => true });
+            const unauthBody = JSON.stringify(unauthResp.data);
+            
+            // If an unauthenticated user gets 200 with the exact same data, it is a public resource, not an IDOR
+            if (unauthResp.status === 200 && similarity(primaryBody, unauthBody) > 0.8) {
+                continue;
+            }
+
+            // Step 2: Request with secondary account's auth (should be forbidden on private resources)
             const secondaryResp = await axios.get(url, {
                 timeout, validateStatus: () => true,
                 headers: { ...accounts.secondary.headers }
             });
 
-            // IDOR confirmed if secondary can access primary's resource
+            // IDOR confirmed if secondary user successfully reads User A's private resource
             if (secondaryResp.status === 200) {
-                const primaryBody = JSON.stringify(primaryResp.data);
                 const secondaryBody = JSON.stringify(secondaryResp.data);
 
-                // Check if responses contain similar data (not just generic pages)
-                if (secondaryBody.length > 50 && similarity(primaryBody, secondaryBody) > 0.5) {
+                // Verify that response contains data, not a generic error/login page
+                if (secondaryBody.length > 50 && similarity(primaryBody, secondaryBody) > 0.6) {
                     findings.push({
                         assetId: endpoint.assetId, endpointId: endpoint.id,
-                        title: 'Insecure Direct Object Reference (IDOR)',
-                        description: `Endpoint ${url} allows user B to access user A's data by using the same object ID. No authorization check on resource ownership.`,
-                        category: 'BROKEN_ACCESS', severity: 'HIGH', cvss: 7.5,
+                        title: 'Insecure Direct Object Reference (BOLA / Horizontal IDOR)',
+                        description: `Endpoint ${url} allows Tenant/User B to access Tenant/User A's private data using Object ID '${originalId}'. The server failed to enforce object-level ownership checks.`,
+                        category: 'BROKEN_ACCESS', severity: 'HIGH', cvss: 8.5,
                         owasp: 'A01:2021', cwe: 'CWE-639',
-                        remediation: 'Implement object-level authorization. Verify the authenticated user owns the requested resource before returning data.',
+                        remediation: 'Implement object-level authorization (BOLA defense). Ensure the data layer validates that the authenticated user owns the requested record.',
                         references: ['https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/'],
-                        detectedBy: 'idor-engine', confidence: 85,
+                        detectedBy: 'idor-engine', confidence: 98,
                         evidence: [
-                            { type: 'REQUEST', title: 'Cross-Account Access', content: `URL: ${url}\nOriginal ID: ${originalId}\nUser A got HTTP ${primaryResp.status}\nUser B got HTTP ${secondaryResp.status}` },
-                            { type: 'RESPONSE', title: 'Data Leakage', content: `User B accessed User A's resource.\nResponse similarity: ${(similarity(primaryBody, secondaryBody) * 100).toFixed(0)}%\nData preview: ${secondaryBody.substring(0, 300)}` }
+                            { type: 'REQUEST', title: 'Cross-Tenant Access Evidence', content: `URL: ${url}\nObject ID: ${originalId}\nUser A status: ${primaryResp.status}\nUser B status: ${secondaryResp.status}\nUnauthenticated status: ${unauthResp.status}` },
+                            { type: 'RESPONSE', title: 'Data Leakage Preview', content: `User B accessed User A's resource successfully.\nResponse similarity: ${(similarity(primaryBody, secondaryBody) * 100).toFixed(0)}%\nData sample: ${secondaryBody.substring(0, 300)}` }
                         ]
                     });
                 }
             }
         } catch { /* continue */ }
-
-        // Test vertical IDOR: increment/decrement ID
-        if (isNumeric) {
-            const testIds = [parseInt(originalId) - 1, parseInt(originalId) + 1, 1, 0];
-            for (const testId of testIds) {
-                if (testId < 0 || testId === parseInt(originalId)) continue;
-                try {
-                    const testUrl = url.replace(originalId, String(testId));
-                    const resp = await axios.get(testUrl, {
-                        timeout, validateStatus: () => true,
-                        headers: { ...accounts.primary.headers }
-                    });
-
-                    if (resp.status === 200 && resp.data && JSON.stringify(resp.data).length > 50) {
-                        findings.push({
-                            assetId: endpoint.assetId, endpointId: endpoint.id,
-                            title: 'IDOR — Sequential ID Enumeration',
-                            description: `Changing ID from ${originalId} to ${testId} returns valid data. Predictable IDs enable enumeration of all records.`,
-                            category: 'BROKEN_ACCESS', severity: 'HIGH', cvss: 7.5,
-                            owasp: 'A01:2021', cwe: 'CWE-639',
-                            remediation: 'Use UUIDs instead of sequential IDs. Implement authorization checks.',
-                            detectedBy: 'idor-engine', confidence: 75,
-                            evidence: [
-                                { type: 'REQUEST', title: 'ID Enumeration', content: `Original: ${url}\nModified: ${testUrl}\nID changed: ${originalId} → ${testId}` },
-                                { type: 'RESPONSE', title: 'Valid Response', content: `Status: ${resp.status}\nBody: ${JSON.stringify(resp.data).substring(0, 300)}` }
-                            ]
-                        });
-                        break;
-                    }
-                } catch { /* continue */ }
-            }
-        }
     }
     return findings;
 }

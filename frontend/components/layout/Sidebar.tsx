@@ -11,7 +11,7 @@ import { useAuth } from '@/contexts/AuthContext';
 
 const menuItems = [
     { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard', roles: ['ADMIN', 'PENTESTER', 'VIEWER'] },
-    { icon: Scan, label: 'New Scan', href: '/scan', roles: ['ADMIN', 'PENTESTER'] },
+    { icon: Scan, label: 'New Scan', href: '/scan/new', roles: ['ADMIN', 'PENTESTER'] },
     { icon: FileText, label: 'Reports', href: '/reports', roles: ['ADMIN', 'PENTESTER', 'VIEWER'] },
     { icon: Settings, label: 'Settings', href: '/settings', roles: ['ADMIN'] },
 ];

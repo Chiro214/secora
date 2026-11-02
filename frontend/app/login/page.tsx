@@ -40,7 +40,8 @@ export default function LoginPage() {
                 // Show success animation
                 setShowSuccess(true);
                 setTimeout(() => {
-                    login(data.token); // Use context login which handles redirect
+                    const redirectPath = (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('redirect') : null) || '/dashboard';
+                    login(data.token, redirectPath);
                 }, 2000);
             } else {
                 const error = await response.json();

@@ -153,8 +153,85 @@ export async function executeScanPipeline({ scanId, target, profile, config, onP
                 }
             }
 
-            // Merge schema + crawl endpoints
-            const allUrls = [...(crawlResults.urls || []), ...schemaEndpoints];
+            // Convert discovered HTML forms into testable endpoints with parameter schemas
+            const formEndpoints = [];
+            const seenFormSignatures = new Set();
+            if (crawlResults.forms && Array.isArray(crawlResults.forms)) {
+                for (const form of crawlResults.forms) {
+                    if (!form || (!form.action && !form.pageUrl)) continue;
+                    let actionUrl = form.action || form.pageUrl;
+                    try {
+                        actionUrl = new URL(actionUrl, form.pageUrl || target.url).href;
+                    } catch {
+                        continue;
+                    }
+
+                    const method = (form.method || 'POST').toUpperCase();
+                    const formParams = {};
+                    const paramNames = [];
+
+                    for (const input of (form.inputs || [])) {
+                        const name = (input.name || '').trim();
+                        // Ignore nameless inputs, submit buttons with no value, or reset buttons
+                        if (!name || input.type === 'submit' || input.type === 'reset' || input.type === 'button') continue;
+                        paramNames.push(name);
+                        formParams[name] = {
+                            in: method === 'GET' ? 'query' : 'body',
+                            type: input.type || 'string',
+                            required: !!input.required
+                        };
+                    }
+
+                    // Deduplicate forms by method, action URL, and parameter signature
+                    const signature = `${method}:${actionUrl}:${paramNames.sort().join(',')}`;
+                    if (!seenFormSignatures.has(signature)) {
+                        seenFormSignatures.add(signature);
+                        formEndpoints.push({
+                            url: actionUrl,
+                            method,
+                            parameters: Object.keys(formParams).length > 0 ? formParams : null,
+                            discoveredBy: 'form-crawler'
+                        });
+                    }
+                }
+            }
+
+            // Merge schema + crawl endpoints + form endpoints
+            const rawEndpoints = [
+                ...(crawlResults.urls || []),
+                ...(crawlResults.apiEndpoints || []),
+                ...formEndpoints,
+                ...schemaEndpoints
+            ];
+            const seenKeys = new Map();
+            for (const ep of rawEndpoints) {
+                if (!ep || !ep.url) continue;
+                const method = (ep.method || 'GET').toUpperCase();
+                const key = method + ':' + ep.url;
+                if (!seenKeys.has(key)) {
+                    seenKeys.set(key, ep);
+                } else {
+                    // If existing endpoint has no parameters, but current one does, enrich it
+                    const existing = seenKeys.get(key);
+                    if (!existing.parameters && ep.parameters) {
+                        existing.parameters = ep.parameters;
+                    }
+                }
+            }
+            const allUrls = Array.from(seenKeys.values());
+
+            // If the crawler captured authenticated session cookies, carry them over to vulnerability testing
+            if (crawlResults.cookies && crawlResults.cookies.length > 0) {
+                const cookieHeader = crawlResults.cookies.map(c => `${c.name}=${c.value}`).join('; ');
+                if (!config.authHeaders) config.authHeaders = {};
+                if (!config.authHeaders['Cookie']) config.authHeaders['Cookie'] = cookieHeader;
+
+                if (!config.accounts) config.accounts = {};
+                if (!config.accounts.primary) config.accounts.primary = {};
+                if (!config.accounts.primary.headers) config.accounts.primary.headers = {};
+                if (!config.accounts.primary.headers['Cookie']) config.accounts.primary.headers['Cookie'] = cookieHeader;
+                logger.info(`  🔑 Session cookie passed from crawler to vulnerability test engine`);
+            }
             
             // Store endpoints
             for (const url of allUrls) {
@@ -251,7 +328,7 @@ export async function executeScanPipeline({ scanId, target, profile, config, onP
                             endpointId: finding.endpointId,
                             title: finding.title,
                             description: finding.description,
-                            category: finding.category,
+                            category: finding.category || finding.type || 'SECURITY_MISCONFIG',
                             severity: finding.severity,
                             cvss: finding.cvss,
                             cwe: finding.cwe,

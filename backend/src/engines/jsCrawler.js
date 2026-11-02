@@ -166,6 +166,12 @@ class PuppeteerCrawler {
             // Authenticate if credentials provided
             if (this.auth) {
                 await this._authenticate(page);
+                try {
+                    this.results.cookies = await page.cookies();
+                    console.log(`  🍪 Authenticated session established (${this.results.cookies.length} cookies captured)`);
+                } catch (cookieErr) {
+                    console.warn(`  ⚠️ Could not extract cookies: ${cookieErr.message}`);
+                }
             }
 
             // Crawl pages
@@ -200,7 +206,8 @@ class PuppeteerCrawler {
             apiEndpoints: this.results.apiEndpoints,
             technologies: Array.from(this.results.technologies),
             xhrRequests: this.results.xhrRequests,
-            websockets: this.results.websockets
+            websockets: this.results.websockets,
+            cookies: this.results.cookies || []
         };
     }
 
@@ -400,6 +407,43 @@ class PuppeteerCrawler {
                 }
             }
 
+            // Extract SPA JavaScript bundles to discover client-side routes (e.g. /patient, /queue)
+            try {
+                const scriptUrls = await page.evaluate(() => {
+                    return Array.from(document.querySelectorAll('script[src]'))
+                        .map(s => s.src)
+                        .filter(src => src && (src.includes('/assets/') || src.includes('/static/') || src.endsWith('.js')));
+                });
+
+                if (!this.parsedScripts) this.parsedScripts = new Set();
+                for (const sUrl of scriptUrls) {
+                    if (this.parsedScripts.has(sUrl)) continue;
+                    this.parsedScripts.add(sUrl);
+
+                    try {
+                        const sRes = await axios.get(sUrl, { timeout: 10000, validateStatus: () => true });
+                        if (sRes.status === 200 && typeof sRes.data === 'string') {
+                            const jsCode = sRes.data;
+                            // Extract client-side routes
+                            const routeRegex = /path:\s*["'](\/[a-zA-Z0-9_\-\/:]+)["']/g;
+                            let rm;
+                            while ((rm = routeRegex.exec(jsCode)) !== null) {
+                                const routePath = rm[1].split(':')[0].replace(/\/+$/, '');
+                                if (routePath && routePath.length > 1 && !routePath.includes('http')) {
+                                    try {
+                                        const routeUrl = new URL(routePath, this.baseUrl.origin).href;
+                                        if (!this.visited.has(routeUrl)) {
+                                            this.queue.push({ url: routeUrl, depth: depth + 1 });
+                                        }
+                                    } catch { /* ignore */ }
+                                }
+                            }
+                            this._extractApiEndpointsFromSource(jsCode, url);
+                        }
+                    } catch (fetchErr) { /* ignore */ }
+                }
+            } catch (bundleErr) { /* ignore */ }
+
             // Extract forms
             const forms = await page.evaluate((pageUrl) => {
                 const formElements = document.querySelectorAll('form');
@@ -534,7 +578,16 @@ class PuppeteerCrawler {
 
     isSameOrigin(url) {
         try {
-            return new URL(url).origin === this.baseUrl.origin;
+            const u = new URL(url);
+            if (u.origin === this.baseUrl.origin) return true;
+            const baseParts = this.baseUrl.hostname.split('.');
+            const urlParts = u.hostname.split('.');
+            if (baseParts.length >= 2 && urlParts.length >= 2) {
+                const baseDomain = baseParts.slice(-2).join('.');
+                const urlDomain = urlParts.slice(-2).join('.');
+                return baseDomain === urlDomain;
+            }
+            return false;
         } catch {
             return false;
         }
