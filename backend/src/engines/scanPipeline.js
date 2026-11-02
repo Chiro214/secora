@@ -335,7 +335,7 @@ export async function executeScanPipeline({ scanId, target, profile, config, onP
                             owasp: finding.owasp,
                             remediation: finding.remediation,
                             references: finding.references || [],
-                            detectedBy: finding.detectedBy,
+                            detectedBy: finding.detectedBy || 'vulnerability-engine',
                             confidence: finding.confidence || 100,
                             evidence: {
                                 create: finding.evidence || []
