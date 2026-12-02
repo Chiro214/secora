@@ -73,6 +73,7 @@ export function Navbar() {
                         { href: '#features', label: 'Features' },
                         { href: '#pricing', label: 'Pricing' },
                         { href: '/dashboard', label: 'Dashboard' },
+                        { href: '/binary-scan', label: 'APK & EXE Audit' },
                     ].map((item) => (
                         <Link 
                             key={item.href}

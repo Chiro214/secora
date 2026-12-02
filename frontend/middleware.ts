@@ -9,6 +9,7 @@ export function middleware(request: NextRequest) {
                         pathname.startsWith('/scans') || 
                         pathname.startsWith('/targets') || 
                         pathname.startsWith('/reports') ||
+                        pathname.startsWith('/binary-scan') ||
                         pathname.startsWith('/intruder') ||
                         pathname.startsWith('/repeater') ||
                         pathname.startsWith('/proxy');
@@ -34,6 +35,7 @@ export const config = {
         '/scans/:path*', 
         '/targets/:path*', 
         '/reports/:path*',
+        '/binary-scan/:path*',
         '/intruder/:path*',
         '/repeater/:path*',
         '/proxy/:path*'

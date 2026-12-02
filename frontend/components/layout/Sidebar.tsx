@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, Scan, FileText, Settings, Shield } from 'lucide-react';
+import { LayoutDashboard, Scan, FileText, Settings, Shield, Cpu } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 import { useAuth } from '@/contexts/AuthContext';
@@ -12,6 +12,7 @@ import { useAuth } from '@/contexts/AuthContext';
 const menuItems = [
     { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard', roles: ['ADMIN', 'PENTESTER', 'VIEWER'] },
     { icon: Scan, label: 'New Scan', href: '/scan/new', roles: ['ADMIN', 'PENTESTER'] },
+    { icon: Cpu, label: 'APK & EXE Audit', href: '/binary-scan', roles: ['ADMIN', 'PENTESTER', 'VIEWER'] },
     { icon: FileText, label: 'Reports', href: '/reports', roles: ['ADMIN', 'PENTESTER', 'VIEWER'] },
     { icon: Settings, label: 'Settings', href: '/settings', roles: ['ADMIN'] },
 ];
